@@ -699,3 +699,6 @@ body {
   .bar .runner { font-size: 22px; }
   .hud-row { margin-top: 2px; }
 }
+@media (max-width: 600px) and (orientation: portrait) {
+  .dr-nb .dr-pad { width: 100%; height: auto; max-height: 100%; align-self: center; }
+}
