@@ -643,3 +643,62 @@ body {
 .dr-peek { position: fixed; inset: 0; z-index: 60; background: rgba(10,20,60,.78); display: grid; place-items: center; cursor: pointer; }
 .dr-peek-in { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .dr-peek canvas { width: min(80vw, 62vh, 460px); height: min(80vw, 62vh, 460px); background: #fff; border: 5px solid var(--ink); border-radius: 18px; }
+
+/* ===== סמארטפון: כותרת עליונה קטנה ויותר מקום למשחק ===== */
+@media (max-width: 600px), (max-height: 500px) {
+  :root { --pad: 6px; }
+  #topbar { gap: 8px; padding: 4px 8px; min-height: 0; }
+  #topbar .btn.round { width: 38px; height: 38px; font-size: 18px; border-width: 3px; box-shadow: 0 3px 0 var(--ink); }
+  #crumb { font-size: 18px; text-shadow: 0 2px 0 var(--ink); line-height: 1.1; }
+  .dr-title { font-size: 16px; text-shadow: 0 2px 0 var(--ink); }
+  .dr-wrap { gap: 4px; padding: 2px 6px 6px; }
+  .dr-nb { row-gap: 4px; }
+  .dr-tools { gap: 6px 10px; }
+  .dr-col { width: 32px; height: 32px; border-width: 3px; box-shadow: 0 0 0 2px var(--ink); }
+  .dr-col.on { transform: scale(1.12); }
+  .dr-w { width: 36px; height: 36px; border-width: 3px; border-radius: 10px; }
+  .dr-wrap .btn.small { font-size: 15px; padding: .3em .7em; border-width: 3px; box-shadow: 0 3px 0 var(--ink); }
+  .dr-wrap .btn.big { font-size: 20px; padding: .4em 1em; border-width: 3px; box-shadow: 0 3px 0 var(--ink); }
+  .dr-nb .dr-pad { border-width: 3px; border-radius: 12px; max-width: 100%; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  #topbar { padding: 2px 8px; }
+  #topbar .btn.round { width: 34px; height: 34px; }
+  .dr-nb .dr-colors { max-width: 260px; gap: 5px; }
+  .dr-nb { grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); column-gap: 10px; }
+  .dr-g-tools { flex-direction: row; }
+}
+/* מחברת ציור בסמארטפון: פס התקדמות קומפקטי, בלי הגיבור והנבל */
+@media (max-width: 600px), (max-height: 500px) {
+  .story:has(.dr-nb) { gap: 2px; }
+  .story:has(.dr-nb) .track { padding: 4px 10px; border-width: 3px; border-radius: 14px; box-shadow: 0 3px 0 var(--ink); gap: 8px; }
+  .story:has(.dr-nb) .track .start, .story:has(.dr-nb) .foe, .story:has(.dr-nb) .helpers-bar, .story:has(.dr-nb) .bonus-banner { display: none; }
+  .story:has(.dr-nb) .steps { margin-bottom: 2px; font-size: 13px; }
+  .story:has(.dr-nb) .bar { height: 16px; border-width: 3px; }
+  .story:has(.dr-nb) .bar .runner { font-size: 20px; }
+  .story:has(.dr-nb) .hud-row { margin-top: 0; }
+  .story:has(.dr-nb) .heart { font-size: 13px; }
+  .story:has(.dr-nb) .qbox { justify-content: flex-start; }
+  .dr-nb { flex: 1; min-height: 0; align-content: stretch; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  .story:has(.dr-nb) .barwrap { display: flex; align-items: center; gap: 10px; }
+  .story:has(.dr-nb) .steps span { display: none; }
+  .story:has(.dr-nb) .steps { margin: 0; white-space: nowrap; }
+  .story:has(.dr-nb) .bar { flex: 1; }
+  .story:has(.dr-nb) .hud-row { margin: 0; }
+  .dr-wrap { padding-top: 0; }
+}
+/* סמארטפון: כרטיס ההתקדמות נמוך יותר בכל המסכים */
+@media (max-width: 600px), (max-height: 500px) {
+  .track { padding: 6px 10px; gap: 8px; border-width: 3px; border-radius: 16px; box-shadow: 0 3px 0 var(--ink); }
+  .track .start { display: none; }
+  .foe { height: 56px; }
+  .steps { margin-bottom: 2px; font-size: 13px; }
+  .bar { height: 18px; border-width: 3px; }
+  .bar .runner { font-size: 22px; }
+  .hud-row { margin-top: 2px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .dr-nb .dr-pad { width: 100%; height: auto; max-height: 100%; align-self: center; }
+}
