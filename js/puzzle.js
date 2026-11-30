@@ -51,6 +51,11 @@
   /* mode: "hard" | "medium" | מספר בין 0 ל-1 (סיפור ראשי: 0 = 6 חלקים, 1 = המקסימום) */
   function gridFor(bw, bh, mini, mode) {
     if (mini) return { c: 3, r: 2 };
+    var fixed = { easy: [3, 2], medium: [4, 3], hard: [5, 4] }[mode];
+    if (fixed) {
+      var big = fixed[0], small = fixed[1];
+      return bw >= bh ? { c: big, r: small } : { c: small, r: big };
+    }
     var MIN = CONFIG.minPuzzlePiece;
     var c = Math.max(2, Math.min(6, Math.floor(bw / MIN)));
     var r = Math.max(2, Math.min(5, Math.floor(bh / MIN)));
@@ -108,7 +113,7 @@
     var short = mini || story;
     container.innerHTML =
       '<section class="puz"><div class="puz-bar">' +
-      '<div class="chip on">' + (short ? "הרכיבו את התמונה" : (mode === "hard" ? "פאזל קשה" : "פאזל בינוני")) + '</div>' +
+      '<div class="chip on">' + (short ? "הרכיבו את התמונה" : (mode === "hard" ? "פאזל קשה" : mode === "easy" ? "פאזל קל" : "פאזל בינוני")) + '</div>' +
       '<button class="btn small alt" id="peek">👁️ הצצה</button>' +
       (short ? '' : '<button class="btn small alt" id="nextPic" aria-label="תמונה הבאה">🔄 תמונה אחרת</button>') +
       '</div><div class="jig-area"></div></section>';
@@ -145,7 +150,7 @@
       board.className = "jig-board";
       board.style.cssText = "left:" + bx + "px;top:" + by + "px;width:" + bw + "px;height:" + bh + "px;";
       var ghost = document.createElement("div");
-      ghost.className = "jig-ghost";
+      ghost.className = "jig-ghost" + (mode === "medium" || mode === "hard" ? " noimg" : "") + (mode === "hard" ? " nogrid" : "");
       ghost.style.backgroundImage = 'url("' + G.urlOf(img.src) + '")';
       ghost.style.setProperty("--cw", cw + "px");
       ghost.style.setProperty("--ch", ch + "px");
@@ -306,8 +311,9 @@
     start: function (container) {
       container.innerHTML =
         '<section class="menu"><h2>פאזל</h2><div class="menu-btns">' +
-        '<button class="btn big" data-m="medium">🧩 בינוני</button>' +
-        '<button class="btn big red" data-m="hard">🧩🧩 קשה</button></div></section>';
+        '<button class="btn big" data-m="easy">🧩 קל (6 חלקים)</button>' +
+        '<button class="btn big" data-m="medium">🧩 בינוני (12 חלקים)</button>' +
+        '<button class="btn big red" data-m="hard">🧩🧩 קשה (20 חלקים)</button></div></section>';
       container.querySelectorAll("[data-m]").forEach(function (b) {
         b.onclick = function () { play(container, b.dataset.m, false); };
       });
