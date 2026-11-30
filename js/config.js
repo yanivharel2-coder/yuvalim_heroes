@@ -5,7 +5,17 @@ window.CONFIG = {
     "images/sonic-tails.jpg",
     "images/bluey.jpg",
     "images/ice-age.jpg",
-    "images/puzzles/user01.jpg"
+    "images/puzzles/user01.jpg",
+    "images/puzzles/1-user02.jpg",
+    "images/puzzles/2-user03.jpg",
+    "images/puzzles/3-user04.jpg",
+    "images/puzzles/4-user05.jpg",
+    "images/puzzles/5-user06.jpg",
+    "images/puzzles/6-user07.jpg",
+    "images/puzzles/7-user08.jpg",
+    "images/puzzles/8-user09.jpg",
+    "images/puzzles/9-user10.jpg",
+    "images/puzzles/10-user11.jpg"
   ],
   memoryImages: [
     "images/memory/01.png","images/memory/02.png","images/memory/03.png","images/memory/04.png",
