@@ -108,8 +108,8 @@
     p.lineTo(bx, by);
   }
 
-  function play(container, mode, mini, onDone) {
-    var story = typeof mode === "number";   /* סיבוב בתוך הסיפור הראשי */
+  function play(container, mode, mini, onDone, inStory) {
+    var story = inStory || typeof mode === "number";   /* סיבוב בתוך הסיפור הראשי */
     var short = mini || story;
     container.innerHTML =
       '<section class="puz"><div class="puz-bar">' +
@@ -321,7 +321,9 @@
     mini: function (box, onDone) { play(box, "medium", true, onDone); },
 
     /* סיפור ראשי: p בין 0 ל-1 קובע כמה חלקים. 0 = 6 חלקים, 1 = המקסימום שנכנס במסך */
-    storyRound: function (box, p, onDone) {
+    storyRound: function (box, p, onDone, level) {
+      /* רמת הסיפור קובעת את הפאזל: קל 6 חלקים עם תמונה חיוורת, בינוני 12 בלי תמונה, קשה 20 בלי תמונה ובלי קווים */
+      if (level === "easy" || level === "medium" || level === "hard") { play(box, level, false, onDone, true); return; }
       var q = Math.max(0, Math.min(1, +p || 0));
       play(box, q, false, onDone);
     }

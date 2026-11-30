@@ -36,7 +36,7 @@
 
   function selectMode() {
     G.screen.innerHTML =
-      '<section class="menu"><h2>סיפור ראשי: מצילים את החיות!</h2><h3 class="ms-sub">בחרו רמה</h3><div class="menu-btns">' +
+      '<section class="menu"><h2>גיבורי יובלים</h2><h3 class="ms-sub">בחרו רמה</h3><div class="menu-btns">' +
       '<button class="btn big" id="msEasy">🟢 קלה</button>' +
       '<button class="btn big alt" id="msMed">🟡 בינונית</button>' +
       '<button class="btn big alt" id="msHard">🔴 קשה</button></div></section>';
@@ -132,7 +132,7 @@
     if (kind === "build")     return Build.ask(box, step, cb, level);
     if (kind === "muldiv")    return MulDiv.ask(box, step, cb);
     if (kind === "memory")    return Memory.storyRound(box, p, function () { cb(true); });
-    if (kind === "puzzle")    return Puzzle.storyRound(box, p, function () { cb(true); });
+    if (kind === "puzzle")    return Puzzle.storyRound(box, p, function () { cb(true); }, level);
     if (kind === "simon")     return Simon.storyRound(box, p, cb);
     return Maze.storyRound(box, p, function () { cb(true); });
   }
