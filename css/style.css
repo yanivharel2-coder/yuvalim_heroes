@@ -702,3 +702,5 @@ body {
 @media (max-width: 600px) and (orientation: portrait) {
   .dr-nb .dr-pad { width: 100%; height: auto; max-height: 100%; align-self: center; }
 }
+.jig-ghost.noimg { background-image: none !important; }
+.jig-ghost.nogrid::after { display: none; }
