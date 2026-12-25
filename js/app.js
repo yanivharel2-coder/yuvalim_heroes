@@ -3,6 +3,8 @@
   G.screen = document.getElementById("screen");
   G.current = "home";
   G.cleanup = null;
+  var raceFrame = null;
+  var messageOrigin = location.origin === "null" ? "*" : location.origin;
 
   /* משחקי שאלות: לכל אחד 20 שלבים להצלת דמות */
   var ASK = {
@@ -25,7 +27,7 @@
     home: "", mainstory: "גיבורי יובלים", letters: "אותיות", numbers: "מספרים", memory: "משחק זיכרון", puzzle: "פאזל", mix: "מיקס",
     trace: "מעקב אחרי אות ומספר", build: "הרכבת מילה", rhyme: "חריזה", addsub: "חיבור וחיסור", muldiv: "כפל וחילוק",
     pattern: "המשך את התבנית", moreless: "יותר או פחות", shapes: "צורות בתמונה",
-    odd: "מה לא שייך", opposites: "הפכים", draw: "ציורים", simon: "סיימון", maze: "מבוך באצבע"
+    odd: "מה לא שייך", opposites: "הפכים", draw: "ציורים", simon: "סיימון", maze: "מבוך באצבע", race: "מירוץ מכוניות"
   };
 
   /* מיקס: כל המשחקים. זיכרון, פאזל, סיימון ומבוך מופיעים כגרסאות קצרות */
@@ -64,7 +66,8 @@
       { go: "draw",      ico: "🎨", lbl: "ציורים",       bg: "#ffab76" } ] },
     { title: "משחקי כיף", tiles: [
       { go: "simon", ico: "🎹", lbl: "סיימון",       bg: "#ce93d8" },
-      { go: "maze",  ico: "🏁", lbl: "מבוך באצבע",   bg: "#90caf9" } ] }
+      { go: "maze",  ico: "🏁", lbl: "מבוך באצבע",   bg: "#90caf9" },
+      { go: "race", ico: "🏎️", lbl: "מירוץ מכוניות", bg: "#ffca73" } ] }
   ];
 
   function tileHTML(t) {
@@ -90,7 +93,25 @@
     });
   }
 
+  function openRace() {
+    var frame = document.createElement("iframe");
+    frame.title = TITLES.race;
+    frame.style.cssText = "display:block;flex:1;min-height:0;width:100%;border:0";
+    frame.src = "js/car-racing.html?muted=" + (G.muted ? "1" : "0");
+    raceFrame = frame;
+    frame.addEventListener("load", syncRaceMute);
+    G.screen.replaceChildren(frame);
+    G.cleanup = function () { frame.remove(); raceFrame = null; };
+  }
+
+  function syncRaceMute() {
+    if (raceFrame && raceFrame.isConnected) {
+      raceFrame.contentWindow.postMessage({ yuvalimRaceMuted: G.muted }, messageOrigin);
+    }
+  }
+
   var screens = {
+    race: openRace,
     home: home,
     mainstory: function () { MainStory.start(); },
     mix:    function () { G.story("mix", mixAsk); },
@@ -124,6 +145,7 @@
     var a = G.store.load(); a.muted = G.muted; G.store.save(a);
     try { if (G.muted) speechSynthesis.cancel(); } catch (e) {}
     Maze.setMuted(G.muted);
+    syncRaceMute();
     paintMute();
   };
   paintMute();
