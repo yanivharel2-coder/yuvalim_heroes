@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storybook Maze Runner — 30 Levels</title>
+  <style>
+*,::backdrop,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:initial}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:initial;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:initial}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-0{bottom:0}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.top-3{top:.75rem}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16/9}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:.5rem}.h-20{height:5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[85dvh\]{max-height:85dvh}.min-h-dvh{min-height:100dvh}.w-0{width:0}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-20{width:5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-\[620px\]{max-width:620px}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.scale-\[1\.02\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-fuchsia-700{--tw-border-opacity:1;border-color:rgb(162 28 175/var(--tw-border-opacity,1))}.border-pink-300{--tw-border-opacity:1;border-color:rgb(249 168 212/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:#e2e8f0cc}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-fuchsia-100{--tw-bg-opacity:1;background-color:rgb(250 232 255/var(--tw-bg-opacity,1))}.bg-fuchsia-600{--tw-bg-opacity:1;background-color:rgb(192 38 211/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.bg-pink-100{--tw-bg-opacity:1;background-color:rgb(252 231 243/var(--tw-bg-opacity,1))}.bg-pink-500{--tw-bg-opacity:1;background-color:rgb(236 72 153/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-900\/20{background-color:#0f172a33}.bg-slate-900\/55{background-color:#0f172a8c}.bg-slate-900\/60{background-color:#0f172a99}.bg-slate-900\/85{background-color:#0f172ad9}.bg-slate-950\/75{background-color:#020617bf}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/80{background-color:#fffc}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:#fbbf2400 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-200{--tw-gradient-from:#a7f3d0 var(--tw-gradient-from-position);--tw-gradient-to:#a7f3d000 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:#34d39900 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-fuchsia-500{--tw-gradient-from:#d946ef var(--tw-gradient-from-position);--tw-gradient-to:#d946ef00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-indigo-200{--tw-gradient-from:#c7d2fe var(--tw-gradient-from-position);--tw-gradient-to:#c7d2fe00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-pink-200{--tw-gradient-from:#fbcfe8 var(--tw-gradient-from-position);--tw-gradient-to:#fbcfe800 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-200{--tw-gradient-from:#fecdd3 var(--tw-gradient-from-position);--tw-gradient-to:#fecdd300 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-200{--tw-gradient-from:#bae6fd var(--tw-gradient-from-position);--tw-gradient-to:#bae6fd00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-300{--tw-gradient-from:#7dd3fc var(--tw-gradient-from-position);--tw-gradient-to:#7dd3fc00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-yellow-200{--tw-gradient-from:#fef08a var(--tw-gradient-from-position);--tw-gradient-to:#fef08a00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-amber-100{--tw-gradient-to:#fef3c700 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fef3c7 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-cyan-100{--tw-gradient-to:#cffafe00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#cffafe var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-lime-100{--tw-gradient-to:#ecfccb00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#ecfccb var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-orange-100{--tw-gradient-to:#ffedd500 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#ffedd5 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-pink-500{--tw-gradient-to:#ec489900 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#ec4899 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-purple-100{--tw-gradient-to:#f3e8ff00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f3e8ff var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-rose-100{--tw-gradient-to:#ffe4e600 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#ffe4e6 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-amber-100{--tw-gradient-to:#fef3c7 var(--tw-gradient-to-position)}.to-emerald-200{--tw-gradient-to:#a7f3d0 var(--tw-gradient-to-position)}.to-emerald-600{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.to-indigo-100{--tw-gradient-to:#e0e7ff var(--tw-gradient-to-position)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.to-sky-200{--tw-gradient-to:#bae6fd var(--tw-gradient-to-position)}.to-sky-400{--tw-gradient-to:#38bdf8 var(--tw-gradient-to-position)}.to-slate-200{--tw-gradient-to:#e2e8f0 var(--tw-gradient-to-position)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-2{padding-bottom:.5rem}.pr-1{padding-right:.25rem}.pt-1{padding-top:.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-fuchsia-800{--tw-text-opacity:1;color:rgb(134 25 143/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 #0000000d;--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a;--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 #0000000d;--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px #0000001a,0 8px 10px -6px #0000001a;--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-sky-300{--tw-ring-opacity:1;--tw-ring-color:rgb(125 211 252/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[width\]{transition-property:width;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-100{transition-duration:.1s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-fuchsia-300:hover{--tw-border-opacity:1;border-color:rgb(240 171 252/var(--tw-border-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:my-3{margin-top:.75rem;margin-bottom:.75rem}.sm\:flex{display:flex}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:gap-2{gap:.5rem}.sm\:gap-5{gap:1.25rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-3{padding-top:.75rem;padding-bottom:.75rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:w-64{width:16rem}.lg\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:justify-start{justify-content:flex-start}.lg\:gap-2{gap:.5rem}.lg\:px-2\.5{padding-left:.625rem;padding-right:.625rem}.lg\:py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.lg\:text-xs{font-size:.75rem;line-height:1rem}}
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: #f0f9ff;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --ink: #1e293b;
+      --accent: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, #fef08a 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, #bae6fd 0%, transparent 32%),
+        radial-gradient(circle at 80% 90%, #fbcfe8 0%, transparent 30%),
+        linear-gradient(180deg, #e0f2fe 0%, #fefce8 55%, #dcfce7 100%);
+      color: var(--ink);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .storybook-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 3px solid #ffffff;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10), 0 4px 0 rgba(148, 163, 184, 0.25);
+    }
+
+    .btn-candy {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn-candy:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .btn-candy:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .canvas-shell {
+      position: relative;
+      width: min(100%, 55dvh);
+      aspect-ratio: 1 / 1;
+      flex: none;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 5px solid #ffffff;
+      box-shadow: 0 18px 40px rgba(30, 41, 59, 0.16), inset 0 0 0 3px rgba(14, 165, 233, 0.18);
+      background: #fffbeb;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .dpad-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 4px 0 #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .dpad-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #94a3b8;
+      background: #fef08a;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-slow {
+      animation: floatSlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes capeWave {
+      0%, 100% { transform: rotate(-3deg) scaleY(1); }
+      50% { transform: rotate(4deg) scaleY(1.06); }
+    }
+    .hero-cape {
+      transform-origin: top center;
+      animation: capeWave 1.1s ease-in-out infinite;
+    }
+
+    @keyframes heroFly {
+      0%, 100% { transform: translateY(6px) scale(0.98); }
+      50% { transform: translateY(-8px) scale(1.03); }
+    }
+    .hero-fly {
+      animation: heroFly 1.8s ease-in-out infinite;
+    }
+
+    @keyframes sparklePop {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .sparkle-pop {
+      animation: sparklePop 1.2s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar for level drawer */
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    main > aside { flex-shrink: 0; }
+    @media (max-width: 1023px) {
+      #characterPicker { order: 2; }
+    }
+    @media (max-height: 750px) and (orientation: portrait) {
+      .canvas-shell { width: min(100%, max(11rem, calc(100dvh - 17rem)), 55dvh); }
+      html:not([data-round]) header { padding: 6px 8px; }
+      html:not([data-round]) header, html:not([data-round]) main { gap: 5px; }
+      html:not([data-round]) header button { white-space: nowrap; padding-inline: 8px; }
+      html:not([data-round]) main > div { gap: 4px; }
+      html:not([data-round]) main > aside { padding: 3px 8px 6px; gap: 4px; }
+      #movementGuide { display: none; }
+      .move-pad { flex-direction: row !important; justify-content: center; }
+      #characterPicker { margin-top: 2px; }
+      .dpad-btn { width: 44px; height: 42px; border-radius: 12px; font-size: 18px; }
+    }
+    [id$="Modal"] { overflow-y: auto; overscroll-behavior: contain; }
+    [id$="Modal"] > .storybook-card { margin: auto; }
+    #roundControls { display: none; }
+    @media (max-height: 520px) and (orientation: landscape) {
+      main { flex-direction: row !important; align-items: flex-start !important; }
+      main > aside { width: min(36vw, 16rem) !important; }
+      .canvas-shell { width: min(100%, 64dvh); }
+    }
+    html[data-round] body { justify-content: flex-start; gap: 4px; padding: 4px; }
+    html[data-round] header, html[data-round] #characterPicker { display: none; }
+    html[data-round] main { margin: 0; gap: 5px; flex: 0 0 auto; }
+    html[data-round] main > div { gap: 3px; }
+    html[data-round] main > aside { padding: 3px 4px 5px; }
+    html[data-round] #movementGuide { display: none; }
+    html[data-round] .canvas-shell { width: min(100%, max(4rem, calc(100dvh - 8.25rem))); }
+    html[data-round] .dpad-btn { width: 40px; height: 36px; border-radius: 10px; font-size: 18px; }
+    html[data-round] #roundControls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
+    html[data-round] #roundControls button { min-width: 2.1rem; min-height: 2rem; border-radius: 8px; background: white; font-weight: 700; }
+    @media (orientation: landscape) {
+      html[data-round] main { flex-direction: row !important; }
+      html[data-round] main > aside { width: min(36vw, 13rem) !important; }
+      html[data-round] .canvas-shell { width: min(100%, max(4rem, calc(100dvh - 5.25rem))); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .float-slow, .hero-cape, .hero-fly, .sparkle-pop { animation: none; }
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 flex flex-col items-center justify-between min-h-dvh">
+
+  <!-- Top Header Bar -->
+  <header class="w-full max-w-5xl storybook-card rounded-3xl px-3 py-2.5 sm:px-5 sm:py-3 flex flex-wrap items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-2.5">
+      <div id="headerCharAvatar" class="w-11 h-11 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center shadow-inner float-slow"></div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-800">מבוך הגיבורים</h1>
+          <span id="diffBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">בינוני</span>
+        </div>
+        <p class="text-xs text-slate-500 font-medium" dir="rtl">שלב <bdi><span id="levelNumLabel" class="font-bold text-slate-800">1</span> / 30</bdi> · <bdi id="levelTitleLabel" lang="en">Sunny Meadow</bdi></p>
+      </div>
+    </div>
+
+    <!-- Stats Pills -->
+    <div class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold">
+      <div class="px-2.5 py-1.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-700 flex items-center gap-1" title="Stars Collected">
+        <span>⭐</span><span id="starsHud">0/3</span>
+      </div>
+      <div class="px-2.5 py-1.5 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-700 flex items-center gap-1" title="Timer">
+        <span>⏱️</span><span id="timerHud">00:00</span>
+      </div>
+      <div class="px-2.5 py-1.5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-700 hidden sm:flex items-center gap-1" title="Steps">
+        <span>👣</span><span id="stepsHud">0</span>
+      </div>
+    </div>
+
+    <!-- Action Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="btnCharModal" class="btn-candy px-3 py-1.5 rounded-2xl bg-pink-500 text-white text-xs sm:text-sm font-bold" title="Change Character">
+        דמות
+      </button>
+      <button id="btnLevelsModal" class="btn-candy px-3 py-1.5 rounded-2xl bg-indigo-500 text-white text-xs sm:text-sm font-bold" title="Select Level 1-30">
+        שלבים
+      </button>
+      <button id="btnHint" class="btn-candy px-3 py-1.5 rounded-2xl bg-amber-400 text-slate-900 text-xs sm:text-sm font-bold" title="Highlight Path Hint">
+        רמז <span id="hintsLeftLabel">3</span>
+      </button>
+      <button id="btnFogToggle" class="btn-candy px-2.5 py-1.5 rounded-2xl bg-slate-700 text-white text-xs sm:text-sm font-bold" title="Toggle Fog of War">
+        🌫️
+      </button>
+      <button id="btnRestart" class="btn-candy px-2.5 py-1.5 rounded-2xl bg-sky-500 text-white text-xs sm:text-sm font-bold" title="Restart Level">
+        ↻
+      </button>
+      <button id="btnMute" class="btn-candy px-2.5 py-1.5 rounded-2xl bg-emerald-500 text-white text-xs sm:text-sm font-bold" title="Toggle Sound">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <div id="roundControls" aria-label="כלי המבוך">
+    <span lang="he" class="text-xs font-bold">הגיעו לקו הסיום</span>
+    <button id="roundHint" aria-label="רמז" title="רמז">רמז</button>
+    <button id="roundFog" aria-label="ערפל" title="ערפל">🌫️</button>
+    <button id="roundRestart" aria-label="להתחיל מחדש" title="להתחיל מחדש">↻</button>
+  </div>
+  <!-- Main Stage -->
+  <main class="w-full max-w-5xl flex-1 flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-5 my-2 sm:my-3">
+
+    <!-- Left / Center Canvas Container -->
+    <div class="w-full max-w-[620px] flex flex-col items-center gap-2">
+      <div class="canvas-shell" id="canvasShell">
+        <canvas id="mazeCanvas"></canvas>
+
+        <!-- Toast / Status Banner inside Canvas -->
+        <div id="toastBanner" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-slate-900/85 text-white text-xs sm:text-sm font-bold shadow-lg opacity-0 transition-opacity duration-300 whitespace-nowrap"></div>
+      </div>
+
+      <!-- Inventory / Legend Strip -->
+      <div class="w-full storybook-card rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="keysHud" class="flex items-center gap-1">מפתחות: 0</span>
+          <span id="teleHud" class="hidden items-center gap-1 text-purple-700">מעברים</span>
+          <span id="guardHud" class="hidden items-center gap-1 text-rose-700">שומרים</span>
+          <span id="rpsHud" class="hidden items-center gap-1 text-amber-700">שער השומר</span>
+        </div>
+        <div class="text-slate-500">זמן יעד: <span id="parHud" class="text-slate-800">40s</span></div>
+      </div>
+    </div>
+
+    <!-- Right Side / Mobile Controls Panel -->
+    <aside class="w-full max-w-[620px] lg:w-64 storybook-card rounded-3xl p-3 sm:p-4 flex flex-col gap-3">
+      <div id="characterPicker">
+        <h2 class="text-sm font-bold text-slate-700 mb-2 flex items-center justify-between">
+          <span>בחרו דמות</span>
+          <span class="text-[11px] text-slate-400">אפשר להחליף בכל שלב</span>
+        </h2>
+        <div id="quickCharGrid" class="grid grid-cols-5 lg:grid-cols-1 gap-1.5"></div>
+      </div>
+
+      <!-- On-screen D-Pad -->
+      <div class="pt-1 border-t border-slate-200/80">
+        <div id="movementGuide" class="text-xs font-bold text-slate-500 text-center mb-2">החליקו, הקישו על הלוח או השתמשו בחצים</div>
+        <div class="move-pad flex flex-col items-center gap-1.5">
+          <button class="dpad-btn" data-dir="up" aria-label="למעלה">▲</button>
+          <div class="flex items-center gap-1.5">
+            <button class="dpad-btn" data-dir="left" aria-label="שמאלה">◀</button>
+            <button class="dpad-btn" data-dir="down" aria-label="למטה">▼</button>
+            <button class="dpad-btn" data-dir="right" aria-label="ימינה">▶</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Start / Character Selector Modal -->
+  <div id="startModal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="storybook-card rounded-3xl max-w-xl w-full p-5 sm:p-7 text-center relative">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">
+        ✨ 30 שלבים ברמת קושי עולה
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">בחרו גיבור למבוך!</h2>
+      <p class="text-sm text-slate-600 mt-1 mb-4">אספו כוכבים ומפתחות, התחמקו מהשומרים והגיעו לקו הסיום.</p>
+
+      <div id="modalCharGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5"></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="btnStartPlay" class="btn-candy px-7 py-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-bold text-lg">
+          ▶ התחילו שלב <span id="startModalLevelNum">1</span>
+        </button>
+        <button id="btnOpenLevelsFromStart" class="btn-candy px-5 py-3 rounded-2xl bg-indigo-500 text-white font-bold text-base">
+          🗺️ כל 30 השלבים
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Select Modal (1–30) -->
+  <div id="levelsModal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="storybook-card rounded-3xl max-w-2xl w-full max-h-[85dvh] flex flex-col p-5">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-800">בחרו שלב (1–30)</h2>
+          <p class="text-xs text-slate-500">שלבים 1–10: בינוני · 11–20: בינוני-קשה · 21–30: קשה</p>
+        </div>
+        <button id="btnCloseLevels" class="btn-candy w-10 h-10 rounded-2xl bg-rose-500 text-white font-bold text-lg">✕</button>
+      </div>
+      <div id="levelsGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 overflow-y-auto custom-scroll pr-1 pb-2"></div>
+    </div>
+  </div>
+
+  <!-- Rock-Paper-Scissors Exit Guardian Modal -->
+  <div id="rpsModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="storybook-card rounded-3xl max-w-md w-full p-6 text-center">
+      <div class="text-4xl mb-1">🐷👑</div>
+      <h3 class="text-2xl font-bold text-slate-800">Goal Guardian Challenge!</h3>
+      <p class="text-sm text-slate-600 mt-1">Beat the Piggy Guardian in Rock-Paper-Scissors to open the exit gate!</p>
+      <div id="rpsStatus" class="mt-3 py-2 px-3 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-800 font-bold text-sm">
+        בחרו אבן, נייר או מספריים!
+      </div>
+      <div class="grid grid-cols-3 gap-3 my-4">
+        <button data-rps="rock" class="btn-candy py-3 rounded-2xl bg-sky-100 border-2 border-sky-300 font-bold text-slate-800 flex flex-col items-center gap-1">
+          <span class="text-3xl">✊</span><span>Rock</span>
+        </button>
+        <button data-rps="paper" class="btn-candy py-3 rounded-2xl bg-emerald-100 border-2 border-emerald-300 font-bold text-slate-800 flex flex-col items-center gap-1">
+          <span class="text-3xl">✋</span><span>Paper</span>
+        </button>
+        <button data-rps="scissors" class="btn-candy py-3 rounded-2xl bg-pink-100 border-2 border-pink-300 font-bold text-slate-800 flex flex-col items-center gap-1">
+          <span class="text-3xl">✌️</span><span>Scissors</span>
+        </button>
+      </div>
+      <button id="btnRpsSkip" class="text-xs font-bold text-slate-500 underline hover:text-slate-800">
+        Skip Challenge & Open Gate
+      </button>
+    </div>
+  </div>
+
+  <!-- Level Complete Modal -->
+  <div id="winModal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="storybook-card rounded-3xl max-w-md w-full p-6 text-center">
+      <div id="winCharBounce" class="w-20 h-20 mx-auto mb-2 rounded-3xl bg-amber-100 border-4 border-amber-300 flex items-center justify-center float-slow"></div>
+      <h3 class="text-2xl sm:text-3xl font-bold text-slate-800">Level Complete!</h3>
+      <p id="winSubtitle" class="text-sm text-slate-500 mt-0.5">Awesome maze navigation!</p>
+
+      <div id="winStars" class="text-4xl my-3 tracking-wider">⭐⭐⭐</div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-sm font-bold mb-5">
+        <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-800">
+          Time: <span id="winTime">00:00</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800">
+          Steps: <span id="winSteps">0</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-3">
+        <button id="btnReplayLevel" class="btn-candy px-5 py-3 rounded-2xl bg-amber-400 text-slate-900 font-bold">
+          ↻ Replay
+        </button>
+        <button id="btnWatchHeroVideo" class="btn-candy px-5 py-3 rounded-2xl bg-gradient-to-b from-fuchsia-500 to-purple-600 text-white font-bold">
+          🦸 Hero Video
+        </button>
+        <button id="btnNextLevel" class="btn-candy px-6 py-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-bold">
+          לשלב הבא ◀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Superhero Victory Video Reward Modal -->
+  <div id="heroVideoModal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md hidden items-center justify-center p-3 sm:p-5">
+    <div class="storybook-card rounded-3xl max-w-xl w-full p-4 sm:p-6 text-center relative overflow-hidden">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="px-3 py-1 rounded-full bg-fuchsia-100 text-fuchsia-800 text-xs font-bold">
+          🎬 סרטון ניצחון
+        </span>
+        <button id="btnCloseHeroVideo" class="btn-candy w-9 h-9 rounded-2xl bg-rose-500 text-white font-bold text-base">✕</button>
+      </div>
+
+      <h3 id="heroVideoTitle" class="text-xl sm:text-2xl font-bold text-slate-800">YUVALIM Sandwich Superhero!</h3>
+      <p id="heroVideoCaption" class="text-xs sm:text-sm text-slate-600 mb-3">
+        Watching over all the kids in yellow &amp; white, smiling and creating fresh sandwiches for everyone!
+      </p>
+
+      <!-- Video / Animated Reel Viewport -->
+      <div id="heroVideoStage" class="relative w-full aspect-video rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-gradient-to-b from-sky-300 via-amber-100 to-emerald-200 flex items-center justify-center">
+        <video id="customHeroVideoPlayer" class="hidden w-full h-full object-cover" playsinline controls></video>
+        <div id="heroAnimatedReel" class="w-full h-full relative flex items-center justify-center"></div>
+
+        <!-- Progress bar for 8s clip -->
+        <div class="absolute bottom-0 left-0 right-0 h-2 bg-slate-900/20">
+          <div id="heroVideoProgress" class="h-full w-0 bg-gradient-to-r from-amber-400 via-pink-500 to-sky-400 transition-[width] duration-100"></div>
+        </div>
+      </div>
+
+      <!-- Clip Switcher & Controls -->
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div id="heroClipPills" class="flex flex-wrap items-center gap-1.5"></div>
+        <div class="flex items-center gap-2">
+          <button id="btnReplayHeroVideo" class="btn-candy px-3.5 py-2 rounded-2xl bg-amber-400 text-slate-900 text-xs sm:text-sm font-bold">
+            ↻ צפייה חוזרת
+          </button>
+          <button id="btnContinueAfterVideo" class="btn-candy px-4 py-2 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white text-xs sm:text-sm font-bold">
+            לשלב הבא ◀
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CHARACTER DEFINITIONS & INLINE SVG ASSETS
+       ========================================================================= */
+    const canvas = document.getElementById('mazeCanvas');
+    const ctx = canvas.getContext('2d');
+    const getChar = () => CHARACTERS.find(character => character.id === state.charId) || CHARACTERS[0];
+
+    const CHARACTERS = [
+      {
+        id: 'dino',
+        name: 'דינוזאור',
+        badge: 'bg-emerald-100 text-emerald-800',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M18 46c-6 0-10-4-10-9 0-3 2-5 5-5" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M22 14l4 6 5-5 3 6 6-4 1 7H22z" fill="#facc15"/>
+          <rect x="17" y="20" width="28" height="28" rx="13" fill="#22c55e"/>
+          <ellipse cx="33" cy="40" rx="10" ry="8" fill="#bbf7d0"/>
+          <circle cx="37" cy="28" r="3.5" fill="#0f172a"/>
+          <circle cx="38.2" cy="26.8" r="1.2" fill="#fff"/>
+          <path d="M33 35q5 3 9 0" fill="none" stroke="#14532d" stroke-width="2.3" stroke-linecap="round"/>
+          <rect x="22" y="45" width="7" height="8" rx="3.5" fill="#15803d"/>
+          <rect x="33" y="45" width="7" height="8" rx="3.5" fill="#15803d"/>
+        </svg>`
+      },
+      {
+        id: 'penguin',
+        name: 'פינגווין',
+        badge: 'bg-sky-100 text-sky-800',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <ellipse cx="32" cy="35" rx="17" ry="20" fill="#1e293b"/>
+          <ellipse cx="32" cy="38" rx="11.5" ry="14.5" fill="#f8fafc"/>
+          <circle cx="26.5" cy="27" r="2.8" fill="#0f172a"/>
+          <circle cx="37.5" cy="27" r="2.8" fill="#0f172a"/>
+          <circle cx="27.3" cy="26" r="1" fill="#fff"/>
+          <circle cx="38.3" cy="26" r="1" fill="#fff"/>
+          <polygon points="28,31 36,31 32,37" fill="#f97316"/>
+          <ellipse cx="23" cy="54" rx="5.5" ry="3" fill="#f97316"/>
+          <ellipse cx="41" cy="54" rx="5.5" ry="3" fill="#f97316"/>
+        </svg>`
+      },
+      {
+        id: 'car',
+        name: 'מכונית מרוץ',
+        badge: 'bg-rose-100 text-rose-800',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M14 38h36l-4-13H20z" fill="#ef4444"/>
+          <rect x="9" y="34" width="46" height="12" rx="6" fill="#dc2626"/>
+          <rect x="24" y="27" width="16" height="8" rx="3" fill="#fef08a"/>
+          <rect x="29" y="34" width="6" height="12" fill="#facc15"/>
+          <circle cx="19" cy="46" r="6.5" fill="#1e293b"/>
+          <circle cx="19" cy="46" r="2.8" fill="#cbd5e1"/>
+          <circle cx="45" cy="46" r="6.5" fill="#1e293b"/>
+          <circle cx="45" cy="46" r="2.8" fill="#cbd5e1"/>
+        </svg>`
+      },
+      {
+        id: 'bambi',
+        name: 'במבי',
+        badge: 'bg-amber-100 text-amber-800',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <ellipse cx="15" cy="24" rx="7" ry="4" transform="rotate(-20 15 24)" fill="#b45309"/>
+          <ellipse cx="49" cy="24" rx="7" ry="4" transform="rotate(20 49 24)" fill="#b45309"/>
+          <circle cx="32" cy="31" r="14" fill="#d97706"/>
+          <ellipse cx="32" cy="46" rx="13" ry="11" fill="#d97706"/>
+          <ellipse cx="32" cy="48" rx="7" ry="7" fill="#fef3c7"/>
+          <circle cx="27" cy="29" r="2.7" fill="#0f172a"/>
+          <circle cx="37" cy="29" r="2.7" fill="#0f172a"/>
+          <circle cx="32" cy="35" r="2.5" fill="#1e293b"/>
+          <circle cx="26" cy="44" r="1.8" fill="#fff"/>
+          <circle cx="32" cy="42" r="1.8" fill="#fff"/>
+          <circle cx="38" cy="44" r="1.8" fill="#fff"/>
+        </svg>`
+      },
+      {
+        id: 'ninja',
+        name: 'נינג׳ה',
+        badge: 'bg-indigo-100 text-indigo-800',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M12 24l9 4-3 7z" fill="#ef4444"/>
+          <circle cx="32" cy="33" r="17" fill="#1e293b"/>
+          <rect x="16" y="22" width="32" height="6" rx="3" fill="#ef4444"/>
+          <rect x="19" y="28" width="26" height="11" rx="5.5" fill="#fde68a"/>
+          <circle cx="26.5" cy="33.5" r="2.6" fill="#0f172a"/>
+          <circle cx="37.5" cy="33.5" r="2.6" fill="#0f172a"/>
+          <path d="M29 36.5q3 2 6 0" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    /* =========================================================================
+       2. WEB AUDIO API SOUND EFFECTS (NO EXTERNAL FILES)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (muted) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function tone(freq, duration = 0.09, type = 'sine', gainVal = 0.12, delay = 0) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        setMuted(m) { muted = m; },
+        isMuted() { return muted; },
+        step() { tone(360 + Math.random() * 60, 0.05, 'triangle', 0.05); },
+        bump() { tone(130, 0.1, 'sawtooth', 0.06); },
+        star(combo = 0) { tone(587 + combo * 90, 0.16, 'sine', 0.12); },
+        key() {
+          tone(660, 0.1, 'triangle', 0.12, 0);
+          tone(880, 0.16, 'triangle', 0.12, 0.08);
+        },
+        portal() {
+          tone(440, 0.14, 'sine', 0.1, 0);
+          tone(740, 0.18, 'sine', 0.1, 0.07);
+        },
+        win() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => tone(n, 0.22, 'triangle', 0.14, i * 0.1));
+        }
+      };
+    })();
+
+    /* =========================================================================
+       3. LEVEL CONFIGURATIONS (1–30, STARTING AT MEDIUM)
+       ========================================================================= */
+    const LEVEL_NAMES = [
+      'Sunny Meadow', 'Buttercup Lane', 'Picnic Path', 'Clover Hollow', 'Honeycomb Loop',
+      'Rainbow Brook', 'Pebble Bridge', 'Daisy Drift', 'Acorn Alley', 'Cloudtop Turn',
+      'Lantern Woods', 'Keystone Keep', 'Whispering Gate', 'Amber Watch', 'Sprout Sentry',
+      'Crystal Locks', 'Bramble Patrol', 'Moonlit Courtyard', 'Clockwork Hedge', 'Crown Labyrinth',
+      'Starlight Citadel', 'Portal Prism', 'Guardian Spire', 'Echoing Vault', 'Frosty Switches',
+      'Mystic Mirrors', 'Golden Bastion', 'Skyward Maze', 'Royal Gauntlet', 'Grand Piggy Finale'
+    ];
+
+    function getLevelConfig(levelNum) {
+      const idx = levelNum - 1;
+      let difficulty = 'בינוני';
+      let size = 11;
+      let braidRatio = 0.22;
+      let keysCount = 0;
+      let guardsCount = 0;
+      let portalsCount = 0;
+      let fogDefault = false;
+      let rpsGate = false;
+
+      if (levelNum <= 10) {
+        difficulty = 'בינוני';
+        size = 11 + Math.floor(idx / 2) * 2; // 11, 13, 15, 17, 19? Let's cap nicely: 11..15
+        size = Math.min(15, 11 + Math.floor(idx / 3) * 2);
+        braidRatio = 0.24 - idx * 0.01;
+        fogDefault = levelNum >= 8;
+      } else if (levelNum <= 20) {
+        difficulty = 'בינוני-קשה';
+        size = Math.min(21, 15 + Math.floor((levelNum - 11) / 2) * 2);
+        braidRatio = 0.14;
+        keysCount = levelNum >= 13 ? 1 : 0;
+        guardsCount = levelNum >= 15 ? (levelNum >= 18 ? 2 : 1) : 0;
+        fogDefault = levelNum >= 16;
+      } else {
+        difficulty = 'קשה';
+        size = Math.min(27, 21 + Math.floor((levelNum - 21) / 2) * 2);
+        braidRatio = 0.10;
+        keysCount = levelNum >= 25 ? 2 : 1;
+        guardsCount = levelNum >= 23 ? 2 : 1;
+        portalsCount = levelNum >= 22 ? 1 : 0;
+        fogDefault = levelNum >= 24;
+        rpsGate = levelNum % 3 === 0 || levelNum === 30;
+      }
+
+      const parTime = Math.round(size * size * 0.28 + keysCount * 10 + guardsCount * 8);
+      return {
+        level: levelNum,
+        name: LEVEL_NAMES[idx],
+        difficulty,
+        size,
+        braidRatio,
+        keysCount,
+        guardsCount,
+        portalsCount,
+        fogDefault,
+        rpsGate,
+        parTime
+      };
+    }
+
+    /* =========================================================================
+       4. DETERMINISTIC PRNG & MAZE GENERATOR
+       ========================================================================= */
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    function generateMaze(config) {
+      const n = config.size;
+      const rng = mulberry32(config.level * 9973 + 1337);
+
+      // walls: top, right, bottom, left
+      const grid = Array.from({ length: n }, (_, r) =>
+        Array.from({ length: n }, (_, c) => ({
+          r, c,
+          walls: [true, true, true, true],
+          visited: false
+        }))
+      );
+
+      const dirs = [
+        { dr: -1, dc: 0, w: 0, opp: 2 },
+        { dr: 0, dc: 1, w: 1, opp: 3 },
+        { dr: 1, dc: 0, w: 2, opp: 0 },
+        { dr: 0, dc: -1, w: 3, opp: 1 }
+      ];
+
+      const stack = [grid[0][0]];
+      grid[0][0].visited = true;
+
+      while (stack.length) {
+        const curr = stack[stack.length - 1];
+        const neighbors = [];
+        for (const d of dirs) {
+          const nr = curr.r + d.dr;
+          const nc = curr.c + d.dc;
+          if (nr >= 0 && nr < n && nc >= 0 && nc < n && !grid[nr][nc].visited) {
+            neighbors.push({ cell: grid[nr][nc], d });
+          }
+        }
+        if (neighbors.length) {
+          const pick = neighbors[Math.floor(rng() * neighbors.length)];
+          curr.walls[pick.d.w] = false;
+          pick.cell.walls[pick.d.opp] = false;
+          pick.cell.visited = true;
+          stack.push(pick.cell);
+        } else {
+          stack.pop();
+        }
+      }
+
+      // Light braiding (remove a fraction of dead-end walls for smoother flow)
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (r === 0 && c === 0) continue;
+          if (r === n - 1 && c === n - 1) continue;
+          const wallCount = grid[r][c].walls.filter(Boolean).length;
+          if (wallCount === 3 && rng() < config.braidRatio) {
+            const candidates = dirs.filter(d => {
+              const nr = r + d.dr, nc = c + d.dc;
+              return nr >= 0 && nr < n && nc >= 0 && nc < n && grid[r][c].walls[d.w];
+            });
+            if (candidates.length) {
+              const d = candidates[Math.floor(rng() * candidates.length)];
+              grid[r][c].walls[d.w] = false;
+              grid[r + d.dr][c + d.dc].walls[d.opp] = false;
+            }
+          }
+        }
+      }
+
+      // Collect candidate cells away from start/goal
+      const candidates = [];
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const distStart = r + c;
+          const distGoal = (n - 1 - r) + (n - 1 - c);
+          if (distStart > 2 && distGoal > 2) candidates.push({ r, c });
+        }
+      }
+      candidates.sort(() => rng() - 0.5);
+
+      const used = new Set(['0,0', `${n - 1},${n - 1}`]);
+      const pickCell = () => {
+        while (candidates.length) {
+          const cell = candidates.pop();
+          const key = `${cell.r},${cell.c}`;
+          if (!used.has(key)) {
+            used.add(key);
+            return cell;
+          }
+        }
+        return { r: Math.floor(n / 2), c: Math.floor(n / 2) };
+      };
+
+      // Stars (3 per level)
+      const stars = [pickCell(), pickCell(), pickCell()].map(s => ({ ...s, collected: false }));
+
+      // Keys & Locked Doors (doors sit on cells adjacent to goal or along paths)
+      const keys = [];
+      const lockedCells = new Map();
+      const keyColors = ['#f59e0b', '#ec4899', '#3b82f6'];
+      for (let k = 0; k < config.keysCount; k++) {
+        const kCell = pickCell();
+        keys.push({ r: kCell.r, c: kCell.c, id: k, color: keyColors[k % keyColors.length], collected: false });
+        // Lock a cell near the final stretch (not goal itself so RPS/visual is clear)
+        const lockR = Math.max(1, n - 1 - (k + 1));
+        const lockC = n - 1;
+        lockedCells.set(`${lockR},${lockC}`, { id: k, color: keyColors[k % keyColors.length], unlocked: false });
+      }
+
+      // Teleporters (paired)
+      const portals = [];
+      for (let p = 0; p < config.portalsCount; p++) {
+        const a = pickCell();
+        const b = pickCell();
+        portals.push({ a, b, color: '#a855f7' });
+      }
+
+      // Patrolling Guards
+      const guards = [];
+      for (let g = 0; g < config.guardsCount; g++) {
+        const start = pickCell();
+        guards.push({
+          r: start.r,
+          c: start.c,
+          renderR: start.r,
+          renderC: start.c,
+          dir: Math.floor(rng() * 4),
+          cooldown: 0
+        });
+      }
+
+      // Make sure keys on non-portal boards are reachable before their own gate.
+      const held = new Set();
+      for (const key of portals.length ? [] : keys) {
+        const partial = { n, grid, lockedCells };
+        if (!findPath(partial, 0, 0, key.r, key.c, held).length) {
+          const reachable = grid.flat().find(cell => !used.has(`${cell.r},${cell.c}`) &&
+            !lockedCells.has(`${cell.r},${cell.c}`) && findPath(partial, 0, 0, cell.r, cell.c, held).length);
+          if (reachable) {
+            key.r = reachable.r;
+            key.c = reachable.c;
+            used.add(`${key.r},${key.c}`);
+          }
+        }
+        held.add(key.id);
+      }
+
+      return {
+        n,
+        grid,
+        goal: { r: n - 1, c: n - 1 },
+        stars,
+        keys,
+        lockedCells,
+        portals,
+        guards
+      };
+    }
+
+    /* =========================================================================
+       5. PATHFINDING (BFS) FOR CLICK-TO-STEP & HINTS
+       ========================================================================= */
+    function findPath(maze, fromR, fromC, toR, toC, collectedKeys) {
+      const n = maze.n;
+      const queue = [[fromR, fromC]];
+      const cameFrom = new Map();
+      const startKey = `${fromR},${fromC}`;
+      cameFrom.set(startKey, null);
+
+      const dirs = [
+        { dr: -1, dc: 0, w: 0 },
+        { dr: 0, dc: 1, w: 1 },
+        { dr: 1, dc: 0, w: 2 },
+        { dr: 0, dc: -1, w: 3 }
+      ];
+
+      while (queue.length) {
+        const [r, c] = queue.shift();
+        if (r === toR && c === toC) {
+          const path = [];
+          let curr = `${r},${c}`;
+          while (curr) {
+            const [pr, pc] = curr.split(',').map(Number);
+            path.push({ r: pr, c: pc });
+            curr = cameFrom.get(curr);
+          }
+          return path.reverse();
+        }
+        const cell = maze.grid[r][c];
+        for (const d of dirs) {
+          if (cell.walls[d.w]) continue;
+          const nr = r + d.dr, nc = c + d.dc;
+          if (nr < 0 || nr >= n || nc < 0 || nc >= n) continue;
+          const lock = maze.lockedCells.get(`${nr},${nc}`);
+          if (lock && !lock.unlocked && !collectedKeys.has(lock.id)) continue;
+          const key = `${nr},${nc}`;
+          if (!cameFrom.has(key)) {
+            cameFrom.set(key, `${r},${c}`);
+            queue.push([nr, nc]);
+          }
+        }
+      }
+      return [];
+    }
+
+    /* =========================================================================
+       6. PROGRESS STORAGE & GAME STATE
+       ========================================================================= */
+    const STORAGE_KEY = 'storybook_maze_runner_v1';
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { charId: 'dino', levels: {} };
+      } catch {
+        return { charId: 'dino', levels: {} };
+      }
+    }
+    function saveProgress(data) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+    }
+
+    const params = new URLSearchParams(location.search);
+    const roundMode = params.get('mode') === 'round' && window.parent !== window;
+    const initialLevel = Math.max(1, Math.min(30, Number.parseInt(params.get('level'), 10) || 1));
+    if (roundMode) document.documentElement.dataset.round = '';
+    const progress = loadProgress();
+    const avatarArt = Object.fromEntries(CHARACTERS.map(character => {
+      const image = new Image();
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(character.svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+      return [character.id, image];
+    }));
+    const state = {
+      level: 1,
+      charId: progress.charId || 'dino',
+      maze: null,
+      config: null,
+      player: { r: 0, c: 0, renderR: 0, renderC: 0, facing: 'right', bounce: 0 },
+      collectedKeys: new Set(),
+      starsCount: 0,
+      steps: 0,
+      seconds: 0,
+      hintsLeft: 3,
+      hintPath: [],
+      fogEnabled: false,
+      revealed: new Set(),
+      rpsCleared: false,
+      levelFinished: false,
+      particles: [],
+      guardTimer: 0,
+      lastEarnedStars: 3,
+      customHeroVideoUrl: null
+    };
+
+    /* =========================================================================
+       6B. SUPERHERO VICTORY VIDEO CLIPS (8s ANIMATED REELS + OPTIONAL MP4/WEBM)
+       ========================================================================= */
+    const SUPERHERO_CLIPS = [
+      {
+        id: 'yuvalim',
+        title: 'YUVALIM Sandwich Superhero',
+        caption: 'Yellow & white suit with a glowing YUVALIM heart—smiling and creating fresh sandwiches for all the kids!',
+        forChar: null,
+        accent: 'from-yellow-200 via-amber-100 to-sky-200',
+        render: () => `
+          <svg viewBox="0 0 480 270" class="w-full h-full">
+            <rect width="480" height="270" fill="#bae6fd"/>
+            <circle cx="410" cy="56" r="28" fill="#fde047"/>
+            <path d="M0 215 Q120 185 240 215 T480 210 L480 270 L0 270 Z" fill="#86efac"/>
+            <g class="sparkle-pop"><text x="68" y="75" font-size="24">✨</text><text x="370" y="115" font-size="22">🥪</text></g>
+            <!-- Heroine in yellow & white with YUVALIM heart -->
+            <g class="hero-fly" transform="translate(150, 32)">
+              <path class="hero-cape" d="M55 78 L15 170 L135 170 L115 78 Z" fill="#facc15" stroke="#eab308" stroke-width="3"/>
+              <rect x="46" y="74" width="78" height="84" rx="26" fill="#ffffff" stroke="#eab308" stroke-width="4"/>
+              <path d="M85 128 C64 112 64 92 77 92 C82 92 85 96 85 99 C85 96 88 92 93 92 C106 92 106 112 85 128 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+              <text x="85" y="146" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">YUVALIM</text>
+              <circle cx="85" cy="48" r="26" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+              <path d="M59 46 C59 22 111 22 111 46 C111 35 98 30 85 30 C72 30 59 35 59 46 Z" fill="#78350f"/>
+              <circle cx="76" cy="48" r="3" fill="#1e293b"/><circle cx="94" cy="48" r="3" fill="#1e293b"/>
+              <path d="M75 57 Q85 66 95 57" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+              <!-- Floating Sandwiches -->
+              <text x="142" y="96" font-size="30">🥪</text>
+              <text x="-18" y="112" font-size="28">🥪</text>
+            </g>
+            <!-- Happy Kids -->
+            <text x="65" y="242" font-size="34">🧒</text>
+            <text x="125" y="246" font-size="32">👧</text>
+            <text x="325" y="246" font-size="32">👦</text>
+            <text x="385" y="242" font-size="34">🧒</text>
+          </svg>
+        `
+      },
+      {
+        id: 'bambi-supergirl',
+        title: 'Bambi Supergirl',
+        caption: 'Pink suit with a Bambi emblem & pink helmet soaring through the clouds with her woodland friends!',
+        forChar: 'bambi',
+        accent: 'from-pink-200 via-rose-100 to-sky-200',
+        render: () => `
+          <svg viewBox="0 0 480 270" class="w-full h-full">
+            <rect width="480" height="270" fill="#fbcfe8"/>
+            <circle cx="75" cy="58" r="24" fill="#fef08a"/>
+            <path d="M0 220 Q160 190 320 220 T480 215 L480 270 L0 270 Z" fill="#bbf7d0"/>
+            <g class="hero-fly" transform="translate(175, 36)">
+              <path class="hero-cape" d="M40 72 L-10 158 L125 158 L95 72 Z" fill="#f472b6"/>
+              <rect x="30" y="68" width="72" height="76" rx="24" fill="#ec4899" stroke="#fbcfe8" stroke-width="3"/>
+              <text x="66" y="114" text-anchor="middle" font-size="28">🦌</text>
+              <circle cx="66" cy="44" r="27" fill="#f9a8d4" stroke="#db2777" stroke-width="3"/>
+              <circle cx="66" cy="46" r="19" fill="#fed7aa"/>
+              <circle cx="59" cy="45" r="2.8" fill="#0f172a"/><circle cx="73" cy="45" r="2.8" fill="#0f172a"/>
+              <path d="M59 53 Q66 60 73 53" fill="none" stroke="#9d174d" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <text x="78" y="130" font-size="30" class="sparkle-pop">🦌</text>
+            <text x="368" y="110" font-size="28" class="sparkle-pop">🐇</text>
+            <text x="115" y="242" font-size="32">🌸</text>
+            <text x="345" y="242" font-size="32">⭐</text>
+          </svg>
+        `
+      },
+      {
+        id: 'dino-hero',
+        title: 'Captain Dino Rex',
+        caption: 'Roaring victory beams and golden stars across the prehistoric maze!',
+        forChar: 'dino',
+        accent: 'from-emerald-200 via-lime-100 to-amber-100',
+        render: () => `
+          <svg viewBox="0 0 480 270" class="w-full h-full">
+            <rect width="480" height="270" fill="#dcfce7"/>
+            <g class="hero-fly" transform="translate(185, 45)">
+              <path class="hero-cape" d="M35 65 L-15 150 L118 150 L90 65 Z" fill="#facc15"/>
+              <text x="12" y="110" font-size="82">🦖</text>
+            </g>
+            <text x="80" y="90" font-size="32" class="sparkle-pop">⭐</text>
+            <text x="370" y="95" font-size="32" class="sparkle-pop">🏆</text>
+          </svg>
+        `
+      },
+      {
+        id: 'penguin-frost',
+        title: 'Frost Shield פינגווין',
+        caption: 'Gliding on an aurora wave with sparkling ice crystals!',
+        forChar: 'penguin',
+        accent: 'from-sky-200 via-cyan-100 to-indigo-100',
+        render: () => `
+          <svg viewBox="0 0 480 270" class="w-full h-full">
+            <rect width="480" height="270" fill="#e0f2fe"/>
+            <g class="hero-fly" transform="translate(190, 50)">
+              <text x="0" y="105" font-size="84">🐧</text>
+            </g>
+            <text x="95" y="110" font-size="30" class="sparkle-pop">❄️</text>
+            <text x="360" y="115" font-size="30" class="sparkle-pop">💎</text>
+          </svg>
+        `
+      },
+      {
+        id: 'turbo-car',
+        title: 'Hyper Jet Racer',
+        caption: 'Supersonic rainbow boosters celebrate your fastest maze run!',
+        forChar: 'car',
+        accent: 'from-rose-200 via-orange-100 to-amber-100',
+        render: () => `
+          <svg viewBox="0 0 480 270" class="w-full h-full">
+            <rect width="480" height="270" fill="#ffe4e6"/>
+            <g class="hero-fly" transform="translate(185, 65)">
+              <text x="0" y="92" font-size="84">🏎️</text>
+            </g>
+            <text x="85" y="135" font-size="30" class="sparkle-pop">⚡</text>
+            <text x="365" y="100" font-size="30" class="sparkle-pop">🏁</text>
+          </svg>
+        `
+      },
+      {
+        id: 'shadow-ninja',
+        title: 'Starlight Ninja',
+        caption: 'Vanishing in a burst of golden confetti as the new maze master!',
+        forChar: 'ninja',
+        accent: 'from-indigo-200 via-purple-100 to-slate-200',
+        render: () => `
+          <svg viewBox="0 0 480 270" class="w-full h-full">
+            <rect width="480" height="270" fill="#e0e7ff"/>
+            <g class="hero-fly" transform="translate(190, 50)">
+              <text x="0" y="105" font-size="84">🥷</text>
+            </g>
+            <text x="90" y="95" font-size="30" class="sparkle-pop">🌙</text>
+            <text x="365" y="110" font-size="30" class="sparkle-pop">✨</text>
+          </svg>
+        `
+      }
+    ];
+
+    let heroVideoTimer = null;
+    let activeClipId = 'yuvalim';
+
+    function pickClipForCurrentRun() {
+      // Alternate between YUVALIM sandwich superhero and the selected character's hero clip
+      if (state.level % 2 === 1) return SUPERHERO_CLIPS[0];
+      return SUPERHERO_CLIPS.find(c => c.forChar === state.charId) || SUPERHERO_CLIPS[1];
+    }
+
+    function playHeroVideoClip(clipId = null, autoAdvance = false) {
+      const clip = clipId
+        ? (SUPERHERO_CLIPS.find(c => c.id === clipId) || pickClipForCurrentRun())
+        : pickClipForCurrentRun();
+      activeClipId = clip.id;
+
+      const modal = document.getElementById('heroVideoModal');
+      const titleEl = document.getElementById('heroVideoTitle');
+      const captionEl = document.getElementById('heroVideoCaption');
+      const reelEl = document.getElementById('heroAnimatedReel');
+      const videoEl = document.getElementById('customHeroVideoPlayer');
+      const progressEl = document.getElementById('heroVideoProgress');
+      const pillsEl = document.getElementById('heroClipPills');
+
+      titleEl.textContent = clip.title;
+      captionEl.textContent = clip.caption;
+
+      pillsEl.innerHTML = SUPERHERO_CLIPS.map(c => {
+        const active = c.id === activeClipId;
+        return `<button data-clip="${c.id}" class="clip-pill px-2.5 py-1 rounded-full text-[11px] font-bold border ${active ? 'bg-fuchsia-600 text-white border-fuchsia-700' : 'bg-white text-slate-700 border-slate-200 hover:border-fuchsia-300'}">${c.title.split(' ')[0]}</button>`;
+      }).join('');
+      pillsEl.querySelectorAll('.clip-pill').forEach(btn => {
+        btn.addEventListener('click', () => playHeroVideoClip(btn.dataset.clip, autoAdvance));
+      });
+
+      clearInterval(heroVideoTimer);
+      progressEl.style.width = '0%';
+
+      if (state.customHeroVideoUrl) {
+        reelEl.classList.add('hidden');
+        videoEl.classList.remove('hidden');
+        videoEl.src = state.customHeroVideoUrl;
+        videoEl.currentTime = 0;
+        videoEl.play().catch(() => {});
+        videoEl.ontimeupdate = () => {
+          if (!videoEl.duration) return;
+          progressEl.style.width = `${Math.min(100, (videoEl.currentTime / videoEl.duration) * 100)}%`;
+        };
+      } else {
+        videoEl.pause();
+        videoEl.classList.add('hidden');
+        reelEl.classList.remove('hidden');
+        reelEl.innerHTML = clip.render();
+
+        const durationMs = 8000;
+        const start = performance.now();
+        heroVideoTimer = setInterval(() => {
+          const pct = Math.min(100, ((performance.now() - start) / durationMs) * 100);
+          progressEl.style.width = `${pct}%`;
+          if (pct >= 100) {
+            clearInterval(heroVideoTimer);
+          }
+        }, 80);
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (window.MazeRunnerIntegration && typeof window.MazeRunnerIntegration.onVideoReward === 'function') {
+        window.MazeRunnerIntegration.onVideoReward({
+          level: state.level,
+          characterId: state.charId,
+          clipId: clip.id,
+          clipTitle: clip.title
+        });
+      }
+    }
+
+    function closeHeroVideoModal() {
+      clearInterval(heroVideoTimer);
+      const videoEl = document.getElementById('customHeroVideoPlayer');
+      videoEl.pause();
+      document.getElementById('heroVideoModal').classList.add('hidden');
+      document.getElementById('heroVideoModal').classList.remove('flex');
+    }
+
+    function selectCharacter(id) {
+      state.charId = id;
+      progress.charId = id;
+      saveProgress(progress);
+      renderCharacterSelectors();
+      showToast(`Hero: ${getChar().name}!`);
+    }
+
+    function renderCharacterSelectors() {
+      const char = getChar();
+      document.getElementById('headerCharAvatar').innerHTML = char.svg;
+
+      const buildCards = (containerId, compact = false) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = CHARACTERS.map(c => {
+          const active = c.id === state.charId;
+          return `
+            <button data-char="${c.id}" class="char-pick flex ${compact ? 'flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 p-1.5 lg:px-2.5 lg:py-1.5' : 'flex-col items-center gap-1.5 p-2.5'} rounded-2xl border-2 transition ${active ? 'bg-amber-100 border-amber-400 shadow-sm scale-[1.02]' : 'bg-white/80 border-slate-200 hover:border-amber-300'}">
+              <div class="${compact ? 'w-8 h-8' : 'w-12 h-12'} shrink-0">${c.svg}</div>
+              <span class="${compact ? 'text-[10px] lg:text-xs truncate' : 'text-xs'} font-bold text-slate-700">${c.name}</span>
+            </button>
+          `;
+        }).join('');
+        el.querySelectorAll('.char-pick').forEach(btn => {
+          btn.addEventListener('click', () => selectCharacter(btn.dataset.char));
+        });
+      };
+
+      buildCards('quickCharGrid', true);
+      buildCards('modalCharGrid', false);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('opacity-0'), 1600);
+    }
+
+    /* =========================================================================
+       8. LEVEL LOADING & HUD
+       ========================================================================= */
+    function loadLevel(levelNum) {
+      state.level = Math.max(1, Math.min(30, levelNum));
+      const cfg = getLevelConfig(state.level);
+      state.config = cfg;
+      state.maze = generateMaze(cfg);
+      state.player = { r: 0, c: 0, renderR: 0, renderC: 0, facing: 'right', bounce: 0 };
+      state.collectedKeys = new Set();
+      state.starsCount = 0;
+      state.steps = 0;
+      state.seconds = 0;
+      state.hintsLeft = 3;
+      state.hintPath = [];
+      state.fogEnabled = cfg.fogDefault;
+      state.rpsCleared = !cfg.rpsGate;
+      state.levelFinished = false;
+      state.particles = [];
+      state.guardTimer = 0;
+      state.revealed = new Set();
+      revealAround(0, 0);
+
+      document.getElementById('levelNumLabel').textContent = state.level;
+      document.getElementById('levelTitleLabel').textContent = cfg.name;
+      document.getElementById('diffBadge').textContent = cfg.difficulty;
+      document.getElementById('parHud').textContent = `${cfg.parTime} שנ׳`;
+      document.getElementById('teleHud').classList.toggle('hidden', cfg.portalsCount === 0);
+      document.getElementById('teleHud').classList.toggle('flex', cfg.portalsCount > 0);
+      document.getElementById('guardHud').classList.toggle('hidden', cfg.guardsCount === 0);
+      document.getElementById('guardHud').classList.toggle('flex', cfg.guardsCount > 0);
+      document.getElementById('rpsHud').classList.toggle('hidden', !cfg.rpsGate);
+      document.getElementById('rpsHud').classList.toggle('flex', cfg.rpsGate);
+      document.getElementById('startModalLevelNum').textContent = state.level;
+
+      resizeCanvas();
+      updateHud();
+    }
+
+    function revealAround(r, c) {
+      const radius = 2;
+      for (let dr = -radius; dr <= radius; dr++) {
+        for (let dc = -radius; dc <= radius; dc++) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < state.maze.n && nc >= 0 && nc < state.maze.n) {
+            state.revealed.add(`${nr},${nc}`);
+          }
+        }
+      }
+    }
+
+    function updateHud() {
+      document.getElementById('starsHud').textContent = `${state.starsCount}/3`;
+      const m = String(Math.floor(state.seconds / 60)).padStart(2, '0');
+      const s = String(state.seconds % 60).padStart(2, '0');
+      document.getElementById('timerHud').textContent = `${m}:${s}`;
+      document.getElementById('stepsHud').textContent = state.steps;
+      document.getElementById('hintsLeftLabel').textContent = state.hintsLeft;
+      document.getElementById('keysHud').textContent = `מפתחות: ${state.collectedKeys.size}/${state.config.keysCount}`;
+      document.getElementById('btnFogToggle').classList.toggle('ring-4', state.fogEnabled);
+      document.getElementById('btnFogToggle').classList.toggle('ring-sky-300', state.fogEnabled);
+    }
+
+    /* =========================================================================
+       9. MOVEMENT, COLLISIONS, GUARDS & CONFETTI
+       ========================================================================= */
+    function spawnParticles(r, c, colors, count = 14) {
+      const cell = canvas.clientWidth / state.maze.n;
+      const cx = (c + 0.5) * cell;
+      const cy = (r + 0.5) * cell;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = 1.5 + Math.random() * 3.5;
+        state.particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 4 + Math.random() * 5,
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+    }
+
+    function tryMove(dir) {
+      if (state.levelFinished || ['startModal', 'levelsModal', 'rpsModal'].some(id => !document.getElementById(id).classList.contains('hidden'))) return;
+      const map = {
+        up: { dr: -1, dc: 0, w: 0, facing: 'up' },
+        right: { dr: 0, dc: 1, w: 1, facing: 'right' },
+        down: { dr: 1, dc: 0, w: 2, facing: 'down' },
+        left: { dr: 0, dc: -1, w: 3, facing: 'left' }
+      };
+      const d = map[dir];
+      if (!d) return;
+      state.player.facing = d.facing;
+
+      const { r, c } = state.player;
+      const cell = state.maze.grid[r][c];
+      if (cell.walls[d.w]) {
+        SoundFX.bump();
+        return;
+      }
+
+      const nr = r + d.dr;
+      const nc = c + d.dc;
+      if (nr < 0 || nr >= state.maze.n || nc < 0 || nc >= state.maze.n) return;
+
+      // Locked gate check
+      const lock = state.maze.lockedCells.get(`${nr},${nc}`);
+      if (lock && !lock.unlocked) {
+        if (state.collectedKeys.has(lock.id)) {
+          lock.unlocked = true;
+          SoundFX.key();
+          spawnParticles(nr, nc, ['#facc15', '#fef08a', '#ffffff'], 16);
+          showToast('השער נפתח!');
+        } else {
+          SoundFX.bump();
+          showToast('קודם מצאו את המפתח המתאים!');
+          return;
+        }
+      }
+
+      state.player.r = nr;
+      state.player.c = nc;
+      state.steps += 1;
+      revealAround(nr, nc);
+      SoundFX.step();
+
+      // Star pickup
+      for (const star of state.maze.stars) {
+        if (!star.collected && star.r === nr && star.c === nc) {
+          star.collected = true;
+          state.starsCount += 1;
+          SoundFX.star(state.starsCount);
+          spawnParticles(nr, nc, ['#facc15', '#fb923c', '#fef08a'], 18);
+          showToast(`Star ${state.starsCount}/3!`);
+        }
+      }
+
+      // Key pickup
+      for (const k of state.maze.keys) {
+        if (!k.collected && k.r === nr && k.c === nc) {
+          k.collected = true;
+          state.collectedKeys.add(k.id);
+          SoundFX.key();
+          spawnParticles(nr, nc, [k.color, '#ffffff'], 16);
+          showToast('אספתם מפתח!');
+        }
+      }
+
+      // Portal teleport
+      for (const p of state.maze.portals) {
+        if (p.a.r === nr && p.a.c === nc) {
+          state.player.r = p.b.r; state.player.c = p.b.c;
+          state.player.renderR = p.b.r; state.player.renderC = p.b.c;
+          revealAround(p.b.r, p.b.c);
+          SoundFX.portal();
+          spawnParticles(p.b.r, p.b.c, ['#a855f7', '#e879f9'], 18);
+          showToast('עברתם למקום אחר!');
+          break;
+        }
+        if (p.b.r === nr && p.b.c === nc) {
+          state.player.r = p.a.r; state.player.c = p.a.c;
+          state.player.renderR = p.a.r; state.player.renderC = p.a.c;
+          revealAround(p.a.r, p.a.c);
+          SoundFX.portal();
+          spawnParticles(p.a.r, p.a.c, ['#a855f7', '#e879f9'], 18);
+          showToast('עברתם למקום אחר!');
+          break;
+        }
+      }
+
+      // Goal check
+      if (state.player.r === state.maze.goal.r && state.player.c === state.maze.goal.c) {
+        if (state.config.rpsGate && !state.rpsCleared) {
+          openRpsModal();
+        } else {
+          completeLevel();
+        }
+      }
+
+      updateHud();
+    }
+
+    function stepGuards() {
+      if (state.levelFinished || !state.maze.guards.length) return;
+      const dirs = [
+        { dr: -1, dc: 0, w: 0 },
+        { dr: 0, dc: 1, w: 1 },
+        { dr: 1, dc: 0, w: 2 },
+        { dr: 0, dc: -1, w: 3 }
+      ];
+      for (const g of state.maze.guards) {
+        const cell = state.maze.grid[g.r][g.c];
+        const valid = [];
+        for (let i = 0; i < 4; i++) {
+          const d = dirs[i];
+          const nr = g.r + d.dr, nc = g.c + d.dc;
+          if (!cell.walls[d.w] && nr >= 0 && nr < state.maze.n && nc >= 0 && nc < state.maze.n) {
+            valid.push({ i, nr, nc });
+          }
+        }
+        if (valid.length) {
+          const preferred = valid.find(v => v.i === g.dir);
+          const pick = (preferred && Math.random() < 0.72) ? preferred : valid[Math.floor(Math.random() * valid.length)];
+          g.dir = pick.i;
+          g.r = pick.nr;
+          g.c = pick.nc;
+        }
+
+        // Gentle bump back to start if guard catches player
+        if (g.r === state.player.r && g.c === state.player.c) {
+          SoundFX.bump();
+          showToast('Guard boop! Back to start!');
+          state.player.r = 0; state.player.c = 0;
+          state.player.renderR = 0; state.player.renderC = 0;
+          revealAround(0, 0);
+          updateHud();
+        }
+      }
+    }
+
+    function completeLevel() {
+      if (state.levelFinished) return;
+      state.levelFinished = true;
+      state.player.bounce = 1;
+      SoundFX.win();
+
+      // Big confetti burst
+      const colors = ['#f59e0b', '#ec4899', '#3b82f6', '#22c55e', '#a855f7'];
+      for (let i = 0; i < 4; i++) {
+        spawnParticles(state.maze.goal.r, state.maze.goal.c, colors, 22);
+      }
+
+      // Rating: 1 base + stars (or speed bonus)
+      const earnedStars = Math.max(1, Math.min(3, state.starsCount + (state.seconds <= state.config.parTime ? 1 : 0)));
+      state.lastEarnedStars = earnedStars;
+      if (roundMode) {
+        // The story/mix owns progress and advances exactly one round on success.
+        const parentOrigin = location.origin === 'null' ? '*' : location.origin;
+        window.parent.postMessage('yuvalim:maze-complete', parentOrigin);
+        return;
+      }
+      const prev = progress.levels[state.level] || { stars: 0 };
+      progress.levels[state.level] = {
+        completed: true,
+        stars: Math.max(prev.stars, earnedStars),
+        bestTime: prev.bestTime ? Math.min(prev.bestTime, state.seconds) : state.seconds
+      };
+      saveProgress(progress);
+
+      if (window.MazeRunnerIntegration && typeof window.MazeRunnerIntegration.onLevelComplete === 'function') {
+        window.MazeRunnerIntegration.onLevelComplete({
+          level: state.level,
+          stars: earnedStars,
+          seconds: state.seconds,
+          steps: state.steps,
+          characterId: state.charId
+        });
+      }
+
+      document.getElementById('winCharBounce').innerHTML = getChar().svg;
+      document.getElementById('winSubtitle').textContent = `Level ${state.level}: ${state.config.name}`;
+      document.getElementById('winStars').textContent = '⭐'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars);
+      document.getElementById('winTime').textContent = document.getElementById('timerHud').textContent;
+      document.getElementById('winSteps').textContent = state.steps;
+      document.getElementById('winModal').classList.remove('hidden');
+      document.getElementById('winModal').classList.add('flex');
+
+      // Automatically play the Superhero Victory Video reward after a short celebration beat
+      setTimeout(() => {
+        if (state.levelFinished && document.getElementById('heroVideoModal').classList.contains('hidden')) {
+          playHeroVideoClip(null, true);
+        }
+      }, 650);
+    }
+
+    /* =========================================================================
+       10. CANVAS RENDERING
+       ========================================================================= */
+    function resizeCanvas() {
+      const rect = document.getElementById('canvasShell').getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = Math.max(1, Math.floor(Math.min(rect.width, rect.height) - 2 * document.getElementById('canvasShell').clientLeft));
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawMaze(now) {
+      const size = canvas.width / Math.min(window.devicePixelRatio || 1, 2);
+      const n = state.maze.n;
+      const cell = size / n;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Storybook meadow background
+      ctx.fillStyle = '#fefce8';
+      ctx.fillRect(0, 0, size, size);
+
+      // Checkerboard soft tint
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if ((r + c) % 2 === 0) {
+            ctx.fillStyle = 'rgba(220, 252, 231, 0.55)';
+            ctx.fillRect(c * cell, r * cell, cell, cell);
+          }
+        }
+      }
+
+      // Hint path glow
+      if (state.hintPath.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.72)';
+        ctx.lineWidth = Math.max(3, cell * 0.22);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        state.hintPath.forEach((p, idx) => {
+          const x = (p.c + 0.5) * cell;
+          const y = (p.r + 0.5) * cell;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Goal tile
+      const g = state.maze.goal;
+      const pulse = 0.85 + Math.sin(now * 0.006) * 0.15;
+      ctx.fillStyle = `rgba(34, 197, 94, ${0.28 * pulse})`;
+      ctx.beginPath();
+      ctx.roundRect(g.c * cell + 2, g.r * cell + 2, cell - 4, cell - 4, Math.max(4, cell * 0.2));
+      ctx.fill();
+
+      ctx.font = `${Math.max(12, cell * 0.62)}px Fredoka, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const fx = (g.c + 0.26) * cell, fy = (g.r + 0.25) * cell, tile = cell * 0.14;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(fx - tile * 0.3, fy, tile * 0.3, tile * 4);
+      for (let row = 0; row < 3; row++) for (let col = 0; col < 4; col++) {
+        ctx.fillStyle = (row + col) % 2 ? '#ffffff' : '#0f172a';
+        ctx.fillRect(fx + col * tile, fy + row * tile, tile, tile);
+      }
+
+      // Locked gates
+      state.maze.lockedCells.forEach((lock, key) => {
+        if (lock.unlocked) return;
+        const [lr, lc] = key.split(',').map(Number);
+        ctx.fillStyle = lock.color;
+        ctx.globalAlpha = 0.35;
+        ctx.fillRect(lc * cell + 2, lr * cell + 2, cell - 4, cell - 4);
+        ctx.globalAlpha = 1;
+        ctx.fillText('🔒', (lc + 0.5) * cell, (lr + 0.5) * cell + 1);
+      });
+
+      // Portals
+      for (const p of state.maze.portals) {
+        [p.a, p.b].forEach(pt => {
+          ctx.fillStyle = 'rgba(168, 85, 247, 0.25)';
+          ctx.beginPath();
+          ctx.arc((pt.c + 0.5) * cell, (pt.r + 0.5) * cell, cell * 0.38, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillText('🌀', (pt.c + 0.5) * cell, (pt.r + 0.5) * cell + 1);
+        });
+      }
+
+      // Stars
+      for (const s of state.maze.stars) {
+        if (s.collected) continue;
+        const bob = Math.sin(now * 0.005 + s.r) * (cell * 0.06);
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const a = i * Math.PI / 5 - Math.PI / 2;
+          const radius = cell * (i % 2 ? 0.11 : 0.24);
+          ctx.lineTo((s.c + 0.5) * cell + Math.cos(a) * radius, (s.r + 0.5) * cell + bob + Math.sin(a) * radius);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#eab308';
+        ctx.fill();
+      }
+
+      // Keys
+      for (const k of state.maze.keys) {
+        if (k.collected) continue;
+        ctx.fillText('🔑', (k.c + 0.5) * cell, (k.r + 0.5) * cell + 1);
+      }
+
+      // Rounded Storybook Walls
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = Math.max(2.5, cell * 0.14);
+      ctx.lineCap = 'round';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const w = state.maze.grid[r][c].walls;
+          const x = c * cell, y = r * cell;
+          ctx.beginPath();
+          if (w[0]) { ctx.moveTo(x, y); ctx.lineTo(x + cell, y); }
+          if (w[1]) { ctx.moveTo(x + cell, y); ctx.lineTo(x + cell, y + cell); }
+          if (w[2]) { ctx.moveTo(x, y + cell); ctx.lineTo(x + cell, y + cell); }
+          if (w[3]) { ctx.moveTo(x, y); ctx.lineTo(x, y + cell); }
+          ctx.stroke();
+        }
+      }
+
+      // Guards
+      for (const guard of state.maze.guards) {
+        guard.renderR += (guard.r - guard.renderR) * 0.22;
+        guard.renderC += (guard.c - guard.renderC) * 0.22;
+        ctx.fillText('👾', (guard.renderC + 0.5) * cell, (guard.renderR + 0.5) * cell + 1);
+      }
+
+      // Smooth Player interpolation
+      state.player.renderR += (state.player.r - state.player.renderR) * 0.32;
+      state.player.renderC += (state.player.c - state.player.renderC) * 0.32;
+      const bounceOffset = state.levelFinished ? Math.abs(Math.sin(now * 0.012)) * (cell * 0.25) : 0;
+      const px = (state.player.renderC + 0.5) * cell;
+      const py = (state.player.renderR + 0.5) * cell - bounceOffset;
+
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(px, py, cell * 0.36, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#f59e0b';
+      ctx.stroke();
+      const avatar = avatarArt[state.charId] || avatarArt.dino;
+      if (avatar.complete && avatar.naturalWidth) ctx.drawImage(avatar, px - cell * 0.32, py - cell * 0.32, cell * 0.64, cell * 0.64);
+      ctx.restore();
+
+      // Fog of War overlay
+      if (state.fogEnabled) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            const dist = Math.hypot(r - state.player.r, c - state.player.c);
+            if (dist > 2.4) {
+              const alpha = state.revealed.has(`${r},${c}`) ? 0.45 : 0.92;
+              ctx.fillStyle = `rgba(15, 23, 42, ${alpha})`;
+              ctx.fillRect(c * cell, r * cell, cell + 0.5, cell + 0.5);
+            }
+          }
+        }
+      }
+
+      // Particles / Confetti
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const pt = state.particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.08;
+        pt.life -= 0.025;
+        if (pt.life <= 0) {
+          state.particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = pt.life;
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function loop(now) {
+      drawMaze(now);
+      requestAnimationFrame(loop);
+    }
+
+    /* =========================================================================
+       11. MODALS, RPS CHALLENGE & INPUT HANDLERS
+       ========================================================================= */
+    function openLevelsModal() {
+      const grid = document.getElementById('levelsGrid');
+      grid.innerHTML = Array.from({ length: 30 }, (_, i) => {
+        const lvl = i + 1;
+        const cfg = getLevelConfig(lvl);
+        const info = progress.levels[lvl];
+        const starsStr = info ? '⭐'.repeat(info.stars) : '☆☆☆';
+        const isCurrent = lvl === state.level;
+        return `
+          <button data-lvl="${lvl}" class="btn-candy p-2.5 rounded-2xl border-2 text-left flex flex-col justify-between ${isCurrent ? 'bg-amber-100 border-amber-400' : info?.completed ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-slate-200'}">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-800 text-sm">Lv ${lvl}</span>
+              <span class="text-[10px] font-bold text-slate-400">${cfg.size}x${cfg.size}</span>
+            </div>
+            <div class="text-xs mt-1">${starsStr}</div>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          loadLevel(Number(btn.dataset.lvl));
+          closeLevelsModal();
+        });
+      });
+      document.getElementById('levelsModal').classList.remove('hidden');
+      document.getElementById('levelsModal').classList.add('flex');
+    }
+
+    function closeLevelsModal() {
+      document.getElementById('levelsModal').classList.add('hidden');
+      document.getElementById('levelsModal').classList.remove('flex');
+    }
+
+    function openRpsModal() {
+      document.getElementById('rpsStatus').textContent = 'בחרו אבן, נייר או מספריים!';
+      document.getElementById('rpsModal').classList.remove('hidden');
+      document.getElementById('rpsModal').classList.add('flex');
+    }
+
+    function closeRpsModal() {
+      document.getElementById('rpsModal').classList.add('hidden');
+      document.getElementById('rpsModal').classList.remove('flex');
+    }
+
+    // Keyboard
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (['arrowup', 'w'].includes(k)) { e.preventDefault(); tryMove('up'); }
+      else if (['arrowdown', 's'].includes(k)) { e.preventDefault(); tryMove('down'); }
+      else if (['arrowleft', 'a'].includes(k)) { e.preventDefault(); tryMove('left'); }
+      else if (['arrowright', 'd'].includes(k)) { e.preventDefault(); tryMove('right'); }
+    });
+
+    // D-Pad
+    document.querySelectorAll('.dpad-btn').forEach(btn => {
+      btn.addEventListener('click', () => tryMove(btn.dataset.dir));
+    });
+
+    // Touch swipe & click-to-step on canvas
+    let touchStart = null;
+    canvas.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      touchStart = { x: t.clientX, y: t.clientY };
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', (e) => {
+      if (!touchStart) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStart.x;
+      const dy = t.clientY - touchStart.y;
+      if (Math.hypot(dx, dy) > 22) {
+        if (Math.abs(dx) > Math.abs(dy)) tryMove(dx > 0 ? 'right' : 'left');
+        else tryMove(dy > 0 ? 'down' : 'up');
+      }
+      touchStart = null;
+    }, { passive: true });
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const col = Math.floor(((e.clientX - rect.left) / rect.width) * state.maze.n);
+      const row = Math.floor(((e.clientY - rect.top) / rect.height) * state.maze.n);
+      const path = findPath(state.maze, state.player.r, state.player.c, row, col, state.collectedKeys);
+      if (path.length > 1) {
+        const next = path[1];
+        if (next.r < state.player.r) tryMove('up');
+        else if (next.r > state.player.r) tryMove('down');
+        else if (next.c < state.player.c) tryMove('left');
+        else if (next.c > state.player.c) tryMove('right');
+      }
+    });
+
+    // Buttons
+    document.getElementById('btnStartPlay').addEventListener('click', () => {
+      document.getElementById('startModal').classList.add('hidden');
+      document.getElementById('startModal').classList.remove('flex');
+    });
+    document.getElementById('btnCharModal').addEventListener('click', () => {
+      document.getElementById('startModal').classList.remove('hidden');
+      document.getElementById('startModal').classList.add('flex');
+    });
+    document.getElementById('btnOpenLevelsFromStart').addEventListener('click', () => {
+      document.getElementById('startModal').classList.add('hidden');
+      document.getElementById('startModal').classList.remove('flex');
+      openLevelsModal();
+    });
+    document.getElementById('btnLevelsModal').addEventListener('click', openLevelsModal);
+    document.getElementById('btnCloseLevels').addEventListener('click', closeLevelsModal);
+
+    document.getElementById('btnHint').addEventListener('click', () => {
+      if (state.hintsLeft <= 0) {
+        showToast('לא נותרו רמזים בשלב הזה!');
+        return;
+      }
+      const path = findPath(state.maze, state.player.r, state.player.c, state.maze.goal.r, state.maze.goal.c, state.collectedKeys);
+      if (path.length) {
+        state.hintPath = path;
+        state.hintsLeft -= 1;
+        SoundFX.star(1);
+        updateHud();
+        showToast('המסלול מסומן!');
+      }
+    });
+
+    document.getElementById('btnFogToggle').addEventListener('click', () => {
+      state.fogEnabled = !state.fogEnabled;
+      updateHud();
+      showToast(state.fogEnabled ? 'Fog of War ON' : 'Fog of War OFF');
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', () => loadLevel(state.level));
+    document.getElementById('btnMute').addEventListener('click', (e) => {
+      const nextMuted = !SoundFX.isMuted();
+      SoundFX.setMuted(nextMuted);
+      e.currentTarget.textContent = nextMuted ? '🔇' : '🔊';
+    });
+
+    document.getElementById('btnReplayLevel').addEventListener('click', () => {
+      closeHeroVideoModal();
+      document.getElementById('winModal').classList.add('hidden');
+      document.getElementById('winModal').classList.remove('flex');
+      loadLevel(state.level);
+    });
+
+    document.getElementById('btnWatchHeroVideo').addEventListener('click', () => {
+      playHeroVideoClip(activeClipId, false);
+    });
+
+    document.getElementById('btnReplayHeroVideo').addEventListener('click', () => {
+      playHeroVideoClip(activeClipId, false);
+    });
+
+    document.getElementById('btnCloseHeroVideo').addEventListener('click', closeHeroVideoModal);
+
+    document.getElementById('btnContinueAfterVideo').addEventListener('click', () => {
+      closeHeroVideoModal();
+      document.getElementById('winModal').classList.add('hidden');
+      document.getElementById('winModal').classList.remove('flex');
+      loadLevel(state.level < 30 ? state.level + 1 : 1);
+    });
+
+    document.getElementById('btnNextLevel').addEventListener('click', () => {
+      closeHeroVideoModal();
+      document.getElementById('winModal').classList.add('hidden');
+      document.getElementById('winModal').classList.remove('flex');
+      loadLevel(state.level < 30 ? state.level + 1 : 1);
+    });
+
+    // Clean host-app integration API for replacing the old maze mini-game
+    window.MazeRunnerIntegration = Object.assign(window.MazeRunnerIntegration || {}, {
+      setLevel(lvl) { loadLevel(lvl); },
+      setCharacter(charId) { selectCharacter(charId); },
+      setCustomHeroVideoUrl(url) { state.customHeroVideoUrl = url || null; },
+      playVictoryVideo(clipId) { playHeroVideoClip(clipId || null, false); },
+      getProgress() { return JSON.parse(JSON.stringify(progress)); }
+    });
+
+
+    // RPS Challenge handlers
+    document.querySelectorAll('[data-rps]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const user = btn.dataset.rps;
+        const choices = ['rock', 'paper', 'scissors'];
+        const bot = choices[Math.floor(Math.random() * 3)];
+        const beats = { rock: 'scissors', paper: 'rock', scissors: 'paper' };
+        if (user === bot) {
+          document.getElementById('rpsStatus').textContent = `Tie! Both picked ${bot}. Try again!`;
+        } else if (beats[user] === bot) {
+          SoundFX.key();
+          state.rpsCleared = true;
+          closeRpsModal();
+          completeLevel();
+        } else {
+          SoundFX.bump();
+          document.getElementById('rpsStatus').textContent = `Guardian picked ${bot}! Try again or skip.`;
+        }
+      });
+    });
+    document.getElementById('btnRpsSkip').addEventListener('click', () => {
+      state.rpsCleared = true;
+      closeRpsModal();
+      completeLevel();
+    });
+
+    document.getElementById('roundHint').onclick = () => document.getElementById('btnHint').click();
+    document.getElementById('roundFog').onclick = () => document.getElementById('btnFogToggle').click();
+    document.getElementById('roundRestart').onclick = () => document.getElementById('btnRestart').click();
+
+    function setMuted(muted) {
+      SoundFX.setMuted(muted);
+      document.getElementById('btnMute').textContent = muted ? '🔇' : '🔊';
+    }
+    setMuted(params.get('muted') === '1');
+    window.addEventListener('message', (event) => {
+      if (event.source === window.parent && event.origin === location.origin && typeof event.data?.yuvalimMute === 'boolean') {
+        setMuted(event.data.yuvalimMute);
+      }
+    });
+
+    // Timer & Guard loop
+    setInterval(() => {
+      const startOpen = !document.getElementById('startModal').classList.contains('hidden');
+      if (!startOpen && !state.levelFinished) {
+        state.seconds += 1;
+        updateHud();
+        state.guardTimer += 1;
+        if (state.guardTimer % 2 === 0) stepGuards();
+      }
+    }, 1000);
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // Boot
+    renderCharacterSelectors();
+    if (roundMode) document.getElementById('btnStartPlay').click();
+    loadLevel(initialLevel);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
