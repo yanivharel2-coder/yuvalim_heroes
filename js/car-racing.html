@@ -12,6 +12,24 @@
     #raceControls { flex: none; direction: ltr; }
     #raceControls > div { gap: clamp(6px, 2vw, 12px); }
     .touch-btn { touch-action: none; }
+    #startSignal {
+      position: absolute; z-index: 2; inset: 0; display: grid; place-items: center;
+      pointer-events: none;
+    }
+    #startSignal[hidden] { display: none; }
+    #stageWrap:has(#startSignal:not([hidden])) #overlayBanner { visibility: hidden; }
+    .signal-panel {
+      background: #0b1320; border: 2px solid #94a3b8; color: #fff;
+      border-radius: 18px; min-width: 145px; padding: 8px 14px;
+      box-shadow: 0 6px 20px #020617aa; text-align: center;
+    }
+    .signal-dots { display: flex; direction: ltr; justify-content: center; gap: 10px; margin-bottom: 3px; }
+    .signal-dot { width: 26px; height: 26px; border-radius: 50%; background: #233247; border: 2px solid #475569; }
+    #startSignal[data-phase="red"] .signal-red { --lamp: #f87171; }
+    #startSignal[data-phase="yellow"] .signal-yellow { --lamp: #facc15; }
+    #startSignal[data-phase="green"] .signal-green { --lamp: #4ade80; }
+    .signal-dot { background: var(--lamp, #233247); box-shadow: 0 0 12px var(--lamp, transparent); }
+    #startSignalText { font-size: 15px; line-height: 1.2; font-weight: 900; }
     #overlayBanner.bump-notice { align-items: flex-start; justify-content: flex-start; padding: 41px 10px 0; }
     #overlayBanner.bump-notice #overlayText { font-size: 13px; padding: 4px 8px; border-radius: 12px; }
     #raceCanvas { cursor: grab; }
@@ -211,6 +229,14 @@
     <div class="stage-wrap" id="stageWrap">
       <canvas id="raceCanvas" aria-label="מסלול המרוץ"></canvas>
       <p id="fingerHint">להיגוי, גררו אצבע על המסלול</p>
+      <div id="startSignal" hidden>
+        <div class="signal-panel">
+          <div class="signal-dots" aria-hidden="true">
+            <i class="signal-dot signal-red"></i><i class="signal-dot signal-yellow"></i><i class="signal-dot signal-green"></i>
+          </div>
+          <p id="startSignalText" role="status" aria-live="polite"></p>
+        </div>
+      </div>
 
       <!-- Center Countdown / Crash Flash Banner -->
       <div id="overlayBanner" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150">
@@ -830,21 +856,24 @@
       const blockCount = levelNum <= 12 ? 0 : Math.min(8, Math.floor((levelNum - 12) * 0.4));
       const bumpCount = levelNum <= 6 ? 0 : Math.min(8, Math.floor((levelNum - 6) * 0.35));
 
-      for (let c = 0; c < coneCount; c++) {
-        const i = Math.floor((0.12 + rng() * 0.82) * samples);
-        const side = (rng() - 0.5) * roadWidth * 0.52;
-        obstacles.push({ type: 'cone', x: points[i].x + tangents[i].nx * side, y: points[i].y + tangents[i].ny * side, r: 11 });
+      // Stagger hard hazards and leave passing room, even for the widest vehicles.
+      function addHazard(type, r, start, span) {
+        for (let attempt = 0; attempt < 70; attempt++) {
+          const i = Math.floor((start + rng() * span) * samples);
+          const edge = roadWidth / 2 - r - 4;
+          const side = (rng() < 0.5 ? -1 : 1) * edge * (0.83 + rng() * 0.17);
+          const x = points[i].x + tangents[i].nx * side;
+          const y = points[i].y + tangents[i].ny * side;
+          // Also separate them along the loop so hazards cannot form a wall across both lanes.
+          if (obstacles.some(o => Math.abs(o.index - i) < 8 ||
+              Math.hypot(o.x - x, o.y - y) < o.r + r + 42)) continue;
+          obstacles.push({ type, x, y, r, index: i });
+          return;
+        }
       }
-      for (let o = 0; o < oilCount; o++) {
-        const i = Math.floor((0.16 + rng() * 0.78) * samples);
-        const side = (rng() - 0.5) * roadWidth * 0.42;
-        obstacles.push({ type: 'oil', x: points[i].x + tangents[i].nx * side, y: points[i].y + tangents[i].ny * side, r: 20 });
-      }
-      for (let b = 0; b < blockCount; b++) {
-        const i = Math.floor((0.18 + rng() * 0.75) * samples);
-        const side = (rng() - 0.5) * roadWidth * 0.36;
-        obstacles.push({ type: 'block', x: points[i].x + tangents[i].nx * side, y: points[i].y + tangents[i].ny * side, r: 16 });
-      }
+      for (let b = 0; b < blockCount; b++) addHazard('block', 16, 0.18, 0.75);
+      for (let o = 0; o < oilCount; o++) addHazard('oil', 20, 0.16, 0.78);
+      for (let c = 0; c < coneCount; c++) addHazard('cone', 11, 0.12, 0.82);
       for (let p = 0; p < bumpCount; p++) {
         const i = Math.floor((0.14 + rng() * 0.8) * samples);
         obstacles.push({
@@ -853,7 +882,7 @@
           y: points[i].y,
           angle: Math.atan2(tangents[i].ty, tangents[i].tx),
           width: roadWidth * 0.65,
-          r: 14
+          r: 7
         });
       }
 
@@ -900,6 +929,10 @@
     const opponentColor = '#f472b6';
     const playerMapColor = '#67e8f9';
     const fingerHint = document.getElementById('fingerHint');
+    const startSignal = document.getElementById('startSignal');
+    const startSignalText = document.getElementById('startSignalText');
+    const START_DELAY = 1.75;
+    let restartAfterCrash = null;
     let finger = null;
     const ctx = canvas.getContext('2d');
 
@@ -914,6 +947,8 @@
       lap: 1,
       time: 0,
       running: false,
+      countdown: 0,
+      obstacleContacts: new Set(),
       finished: false,
       winner: null,
       crashLock: 0,
@@ -950,6 +985,7 @@
         finished: false
       };
       state.checkpointsReached = new Set();
+      state.obstacleContacts.clear();
       state.lap = 1;
       state.time = 0;
       state.crashLock = 0;
@@ -957,6 +993,25 @@
       state.winner = null;
       state.skids = [];
       updateHud();
+    }
+
+    function paintSignal(phase) {
+      if (startSignal.dataset.phase === phase) return;
+      startSignal.dataset.phase = phase;
+      startSignal.hidden = !phase;
+      startSignalText.textContent = ({ red: 'למקומות!', yellow: 'היכון!', green: 'סעו!' })[phase] || '';
+    }
+
+    function startRace(active = true) {
+      clearTimeout(restartAfterCrash);
+      clearTimeout(showBanner._t);
+      document.getElementById('overlayBanner').classList.add('opacity-0');
+      clearControls();
+      resetCarToStart();
+      state.running = active;
+      state.finished = false;
+      state.countdown = active ? START_DELAY : 0;
+      paintSignal(active ? 'red' : '');
     }
 
     function triggerCrash(reason) {
@@ -1000,9 +1055,9 @@
       state.crashLock = 0.65;
       state.shake = 18;
       showBanner(reason || 'התנגשות במעקה! מתחילים מחדש', 'border-rose-400 text-rose-200', 700);
-      setTimeout(() => {
-        if (!state.finished) resetCarToStart();
-      }, 280);
+      restartAfterCrash = setTimeout(() => {
+        if (!state.finished && state.running) startRace();
+      }, 500);
       updateHud();
     }
 
@@ -1044,6 +1099,38 @@
         document.getElementById('hudVsPos').textContent = pScore >= aScore ? '1/2' : '2/2';
         document.getElementById('hudAiCp').textContent = `${state.ai.cp.size}/4`;
       }
+    }
+
+    function carContactPoints(car, spec) {
+      const length = spec.length * 0.24;
+      const dx = Math.cos(car.angle) * length, dy = Math.sin(car.angle) * length;
+      const pair = [{ x: car.x - dx, y: car.y - dy }, { x: car.x + dx, y: car.y + dy }];
+      pair.radius = spec.width * 0.44;
+      return pair;
+    }
+
+    function roadEdgeDistance(point) {
+      const pts = state.track.points;
+      const i = nearestTrackIndex(point.x, point.y).index;
+      let best = Infinity;
+      // Use the actual straight segments of the painted road, not distance to the discrete samples.
+      for (let k = -2; k <= 1; k++) {
+        const n = (i + k + pts.length) % pts.length;
+        const a = pts[n], b = pts[(n + 1) % pts.length];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const u = Math.min(1, Math.max(0, ((point.x - a.x) * dx + (point.y - a.y) * dy) / (dx * dx + dy * dy)));
+        best = Math.min(best, Math.hypot(point.x - a.x - u * dx, point.y - a.y - u * dy));
+      }
+      return best;
+    }
+
+    function touchesObstacle(obs, point, radius) {
+      const dx = point.x - obs.x, dy = point.y - obs.y;
+      if (obs.type !== 'bump') return Math.hypot(dx, dy) < obs.r + radius - 2;
+      const tangent = Math.cos(obs.angle) * dx + Math.sin(obs.angle) * dy;
+      const lateral = -Math.sin(obs.angle) * dx + Math.cos(obs.angle) * dy;
+      return Math.hypot(Math.max(0, Math.abs(tangent) - obs.r),
+        Math.max(0, Math.abs(lateral) - obs.width / 2)) < radius - 2;
     }
 
     function crossesFinish(oldX, oldY, car) {
@@ -1179,6 +1266,13 @@
         return;
       }
 
+      if (state.countdown > 0) {
+        state.countdown = Math.max(0, state.countdown - dt);
+        paintSignal(state.countdown > 0.85 ? 'red' : state.countdown > 0 ? 'yellow' : 'green');
+        AudioEngine.updateTelemetry(0, false, false);
+        return;
+      }
+      if (state.time >= 0.55) paintSignal('');
       state.time += dt;
       state.bumpCooldown = Math.max(0, state.bumpCooldown - dt);
       updateAi(dt);
@@ -1252,24 +1346,28 @@
       AudioEngine.updateTelemetry(state.car.speed / carSpec.maxSpeed, drifting, true);
 
       const nearest = nearestTrackIndex(state.car.x, state.car.y);
-      const halfRoad = state.track.roadWidth * 0.5 - (carSpec.width * 0.35);
-      if (nearest.dist > halfRoad) {
+      const tires = carContactPoints(state.car, carSpec);
+      if (tires.some(point => roadEdgeDistance(point) + tires.radius > state.track.roadWidth / 2 + 3)) {
         triggerCrash('פגעת במעקה! מתחילים מחדש');
         return;
       }
 
+      // The same footprint is used for painting and collision, with a small margin in the player's favor.
+      const previous = state.obstacleContacts;
+      const current = new Set();
+      state.obstacleContacts = current;
       for (const obs of state.track.obstacles) {
-        const d = Math.hypot(state.car.x - obs.x, state.car.y - obs.y);
-        if (d < obs.r + 11) {
-          if (obs.type === 'bump') {
-            state.car.speed *= 0.86;
-          } else if (state.mode === 'vs') {
-            state.car.speed *= 0.55;
-            state.shake = 8;
-          } else {
-            triggerCrash(obs.type === 'oil' ? 'החלקת על שמן! מתחילים מחדש' : 'פגעת במכשול! מתחילים מחדש');
-            return;
-          }
+        if (!tires.some(point => touchesObstacle(obs, point, tires.radius))) continue;
+        current.add(obs);
+        if (previous.has(obs)) continue;
+        if (obs.type === 'bump') {
+          state.car.speed *= 0.68;
+        } else if (state.mode === 'vs') {
+          state.car.speed *= 0.55;
+          state.shake = 8;
+        } else {
+          triggerCrash(obs.type === 'oil' ? 'החלקת על כתם שמן!' : 'פגעת במכשול!');
+          return;
         }
       }
 
@@ -1340,6 +1438,54 @@
       canvas.width = Math.max(1, Math.floor(wrap.clientWidth * dpr));
       canvas.height = Math.max(1, Math.floor(wrap.clientHeight * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawRoadObstacles(vw, vh, zoom) {
+      for (const obs of state.track.obstacles) {
+        if (Math.abs(obs.x - state.car.x) > vw / zoom / 2 + 100 ||
+            Math.abs(obs.y - state.car.y) > vh / zoom / 2 + 100) continue;
+        ctx.save();
+        ctx.translate(obs.x, obs.y);
+        ctx.lineWidth = 2;
+        if (obs.type === 'bump') {
+          ctx.rotate(obs.angle + Math.PI / 2);
+          const w = obs.width / 2;
+          ctx.fillStyle = '#111827';
+          ctx.fillRect(-w, -obs.r, w * 2, obs.r * 2);
+          ctx.strokeStyle = '#facc15';
+          ctx.strokeRect(-w, -obs.r, w * 2, obs.r * 2);
+          ctx.save();
+          ctx.beginPath(); ctx.rect(-w, -obs.r, w * 2, obs.r * 2); ctx.clip();
+          ctx.fillStyle = '#fde047';
+          for (let x = -w - 8; x < w; x += 14) {
+            ctx.beginPath(); ctx.moveTo(x, obs.r); ctx.lineTo(x + 7, obs.r);
+            ctx.lineTo(x + 15, -obs.r); ctx.lineTo(x + 8, -obs.r); ctx.fill();
+          }
+          ctx.restore();
+        } else {
+          ctx.beginPath(); ctx.arc(0, 0, obs.r, 0, 2 * Math.PI);
+          ctx.fillStyle = obs.type === 'oil' ? '#172554' : obs.type === 'block' ? '#b91c1c' : '#ea580c';
+          ctx.fill();
+          ctx.strokeStyle = obs.type === 'oil' ? '#93c5fd' : '#fef3c7'; ctx.stroke();
+          if (obs.type === 'oil') {
+            ctx.strokeStyle = '#60a5fa';
+            ctx.beginPath(); ctx.ellipse(-3, -3, obs.r * 0.48, obs.r * 0.25, -0.5, 0, Math.PI);
+            ctx.stroke();
+            ctx.fillStyle = '#bfdbfe';
+            ctx.beginPath(); ctx.ellipse(6, 6, 4, 2.5, -0.45, 0, 2 * Math.PI); ctx.fill();
+          } else {
+            ctx.fillStyle = '#fff7ed';
+            if (obs.type === 'block') {
+              ctx.fillRect(-obs.r * 0.6, -5, obs.r * 1.2, 10);
+              ctx.fillStyle = '#f97316'; ctx.fillRect(-3, -5, 6, 10);
+            } else {
+              ctx.beginPath(); ctx.moveTo(0, -7); ctx.lineTo(6, 6); ctx.lineTo(-6, 6); ctx.fill();
+              ctx.fillStyle = '#fb923c'; ctx.fillRect(-4, 1, 8, 2);
+            }
+          }
+        }
+        ctx.restore();
+      }
     }
 
     function drawFinishLine() {
@@ -1524,6 +1670,7 @@
       }
 
       drawFinishLine();
+      drawRoadObstacles(vw, vh, zoom);
       if (state.mode === 'vs') drawOpponent();
 
       // Draw Player Car with enhanced animations & rich details
@@ -1756,8 +1903,7 @@
         biomeEl.textContent = `${state.track.biome.icon} ${state.track.biome.name}`;
       }
       document.getElementById('modalLevelNum').textContent = state.level;
-      resetCarToStart();
-      state.running = autoStart;
+      startRace(autoStart);
     }
 
     function renderCars() {
@@ -1826,12 +1972,11 @@
         campBtn.className = 'btn-arcade px-4 py-2 rounded-2xl bg-indigo-500 text-white font-extrabold text-sm border-2 border-indigo-300';
         vsBtn.className = 'btn-arcade px-4 py-2 rounded-2xl bg-slate-800 text-slate-200 font-extrabold text-sm border-2 border-slate-600';
       }
-      resetCarToStart();
+      startRace(state.running);
     }
 
     document.getElementById('btnModeToggle').addEventListener('click', () => {
       setMode(state.mode === 'vs' ? 'campaign' : 'vs');
-      showBanner(state.mode === 'vs' ? 'מצב תחרות נגד המחשב!' : 'מצב שלבים (1–30)!', 'border-fuchsia-400 text-fuchsia-200', 700);
     });
     document.getElementById('modalModeCampaign').addEventListener('click', () => setMode('campaign'));
     document.getElementById('modalModeVs').addEventListener('click', () => setMode('vs'));
@@ -1987,7 +2132,7 @@
       AudioEngine.init();
       document.getElementById('carModal').classList.add('hidden');
       document.getElementById('carModal').classList.remove('flex');
-      state.running = true;
+      startRace();
     });
     let levelsFromCar = false;
     document.getElementById('btnOpenLevelsFromCar').addEventListener('click', () => {
@@ -2002,7 +2147,7 @@
       if (levelsFromCar) showCarModal();
       levelsFromCar = false;
     });
-    document.getElementById('btnRestart').addEventListener('click', () => resetCarToStart());
+    document.getElementById('btnRestart').addEventListener('click', () => startRace());
 
     window.addEventListener('message', (e) => {
       if (e.source === parent && e.origin === location.origin && typeof e.data?.yuvalimRaceMuted === 'boolean') {
