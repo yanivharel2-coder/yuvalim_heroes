@@ -738,6 +738,8 @@
       };
     }
 
+    const lapsForLevel = level => level >= 24 ? 2 : 1;
+
     function buildTrack(levelNum) {
       const idx = levelNum - 1;
       const rng = mulberry32(levelNum * 7919 + 42);
@@ -746,7 +748,7 @@
       const roadWidth = isEasy
         ? Math.max(152, 184 - idx * 5.5)
         : Math.max(82, 148 - (idx - 5) * 2.6);
-      const laps = levelNum >= 24 ? 2 : 1;
+      const laps = lapsForLevel(levelNum);
       const samples = 240;
 
       const baseRadiusX = 680 + (idx % 5) * 45;
@@ -1636,7 +1638,7 @@
           <button data-lvl="${lvl}" class="btn-arcade p-2.5 rounded-2xl border text-right ${isCurr ? 'bg-amber-400/20 border-amber-400' : best != null ? 'bg-emerald-500/15 border-emerald-400/50' : 'bg-slate-800/90 border-slate-700'}">
             <div class="flex items-center justify-between">
               <span class="font-black text-white text-sm">שלב ${lvl}</span>
-              <span class="text-[10px] text-slate-300" dir="ltr">${lvl >= 22 ? '2 LAPS' : '1 LAP'}</span>
+              <span class="text-[10px] text-slate-300" dir="ltr">${lapsForLevel(lvl) === 2 ? '2 LAPS' : '1 LAP'}</span>
             </div>
             <div class="text-[11px] text-amber-300 mt-1" dir="ltr">${best != null ? formatTime(best) : '--:--.-'}</div>
           </button>
