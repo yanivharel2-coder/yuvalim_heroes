@@ -12,6 +12,17 @@
     #raceControls { flex: none; direction: ltr; }
     #raceControls > div { gap: clamp(6px, 2vw, 12px); }
     .touch-btn { touch-action: none; }
+    #raceCanvas { cursor: grab; }
+    #raceCanvas.steering { cursor: grabbing; }
+    #fingerHint {
+      position: absolute; inset: auto 0 10px; margin-inline: auto; width: max-content;
+      max-width: calc(100% - 20px); padding: 4px 9px; border-radius: 12px;
+      background: #0f172ae8; color: #fff; font: 700 12px/1.4 system-ui, sans-serif;
+      text-align: center; pointer-events: none;
+    }
+    @media (max-height: 440px) and (orientation: landscape) {
+      #fingerHint { max-width: calc(100% - 238px); font-size: 11px; }
+    }
     #carModal > div, #winModal > div { max-height: 100%; overflow: auto; }
     #levelsGrid { min-height: 0; }
     #racePage button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
@@ -196,7 +207,8 @@
   <!-- Main Race Viewport -->
   <main id="raceView" class="w-full max-w-6xl flex-1 flex flex-col items-center justify-center gap-2.5 my-2">
     <div class="stage-wrap" id="stageWrap">
-      <canvas id="raceCanvas"></canvas>
+      <canvas id="raceCanvas" aria-label="מסלול המרוץ"></canvas>
+      <p id="fingerHint">להיגוי, גררו אצבע על המסלול</p>
 
       <!-- Center Countdown / Crash Flash Banner -->
       <div id="overlayBanner" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150">
@@ -263,7 +275,7 @@
         בחירת רכב ומצב · 30 שלבים מתפתלים
       </div>
       <h2 class="text-2xl sm:text-3xl font-black text-white">בחר את הרכב ואת מצב המשחק</h2>
-      <p class="text-sm text-slate-300 mt-1 mb-4">לחצו על גז והחזיקו את אחד החצים כדי לפנות. במצב שלבים התנגשות מאפסת את השלב; נגד המחשב אפשר להמשיך אחרי פגיעה במעקה.</p>
+      <p class="text-sm text-slate-300 mt-1 mb-4">גררו אצבע על המסלול והרכב ייסע לכיוונה, בלי ללחוץ על גז. אפשר גם לנהוג בעזרת החיצים וכפתורי הגז והבלם.</p>
 
       <!-- Mode Switcher inside Modal -->
       <div class="flex items-center justify-center gap-2.5 mb-4">
@@ -861,6 +873,8 @@
        ========================================================================= */
     const saveData = loadSave();
     const canvas = document.getElementById('raceCanvas');
+    const fingerHint = document.getElementById('fingerHint');
+    let finger = null;
     const ctx = canvas.getContext('2d');
 
     const state = {
@@ -1059,6 +1073,7 @@
       }
 
       if (modalOpen || state.finished || !state.running || document.hidden) {
+        endFingerSteering();
         AudioEngine.updateTelemetry(0, false, false);
         return;
       }
@@ -1073,25 +1088,45 @@
         return;
       }
 
-      const steerInput = (state.keys.right ? 1 : 0) - (state.keys.left ? 1 : 0);
-      if (state.keys.up) {
-        state.car.speed = Math.min(carSpec.maxSpeed, state.car.speed + carSpec.accel * dt);
-      } else if (state.keys.down) {
-        state.car.speed = Math.max(-95, state.car.speed - carSpec.accel * 1.15 * dt);
+      let steerInput = 0;
+      let accelerating = state.keys.up;
+      if (finger) {
+        const dx = finger.x - canvas.clientWidth / 2;
+        const dy = finger.y - canvas.clientHeight / 2;
+        const distance = Math.hypot(dx, dy);
+        // Aim toward the finger. Slow down for a sharp turn or a touch close to the car.
+        const error = distance > 10 ? Math.atan2(dy, dx) - state.car.angle : 0;
+        const turn = Math.atan2(Math.sin(error), Math.cos(error));
+        const turnLimit = carSpec.turnRate * dt;
+        const step = Math.max(-turnLimit, Math.min(turnLimit, turn * 7 * dt));
+        state.car.angle += step;
+        steerInput = step / turnLimit;
+        const target = Math.min(1, Math.max(0, (distance - 10) / 58)) *
+          Math.max(0.3, 1 - Math.abs(turn) * 0.48) * carSpec.maxSpeed * 0.84;
+        const change = (target >= state.car.speed ? carSpec.accel : carSpec.accel * 1.65) * dt;
+        state.car.speed += Math.max(-change, Math.min(change, target - state.car.speed));
+        accelerating = target > 20;
       } else {
-        state.car.speed *= Math.pow(0.28, dt);
-      }
+        steerInput = (state.keys.right ? 1 : 0) - (state.keys.left ? 1 : 0);
+        if (accelerating) {
+          state.car.speed = Math.min(carSpec.maxSpeed, state.car.speed + carSpec.accel * dt);
+        } else if (state.keys.down) {
+          state.car.speed = Math.max(-95, state.car.speed - carSpec.accel * 1.15 * dt);
+        } else {
+          state.car.speed *= Math.pow(0.28, dt);
+        }
 
-      const speedFactor = Math.min(1, Math.abs(state.car.speed) / 140);
-      const reverseSign = state.car.speed >= -5 ? 1 : -1;
-      state.car.angle += steerInput * carSpec.turnRate * speedFactor * reverseSign * dt;
+        const speedFactor = Math.min(1, Math.abs(state.car.speed) / 140);
+        const reverseSign = state.car.speed >= -5 ? 1 : -1;
+        state.car.angle += steerInput * carSpec.turnRate * speedFactor * reverseSign * dt;
+      }
 
       state.car.x += Math.cos(state.car.angle) * state.car.speed * dt;
       state.car.y += Math.sin(state.car.angle) * state.car.speed * dt;
 
       // Smooth visual steering lean & exhaust/drift trail
       state.car.drift += (steerInput - state.car.drift) * Math.min(1, dt * 10);
-      if (state.keys.up && Math.abs(state.car.speed) > 40 && Math.random() < 0.45) {
+      if (accelerating && Math.abs(state.car.speed) > 40 && Math.random() < 0.45) {
         const backX = state.car.x - Math.cos(state.car.angle) * (carSpec.length * 0.48);
         const backY = state.car.y - Math.sin(state.car.angle) * (carSpec.length * 0.48);
         state.particles.push({
@@ -1498,6 +1533,21 @@
       lastTime = now;
       update(dt);
       draw();
+      if (finger) {
+        ctx.save();
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(canvas.clientWidth / 2, canvas.clientHeight / 2);
+        ctx.lineTo(finger.x, finger.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(finger.x, finger.y, 11, 0, 2 * Math.PI);
+        ctx.stroke();
+        ctx.restore();
+      }
       requestAnimationFrame(loop);
     }
 
@@ -1664,27 +1714,61 @@
       document.getElementById('levelsModal').classList.remove('flex');
     }
 
+    function setFingerPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      finger.x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+      finger.y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+    }
+    function endFingerSteering(e) {
+      if (!finger || (e && e.pointerId !== finger.id)) return;
+      const id = finger.id;
+      finger = null;
+      // Coast down quickly when the child lifts their finger; arrows still take over immediately.
+      state.car.speed *= 0.45;
+      canvas.classList.remove('steering');
+      if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || finger || !state.running || state.finished) return;
+      e.preventDefault();
+      clearControls();
+      AudioEngine.init();
+      finger = { id: e.pointerId, x: 0, y: 0 };
+      setFingerPoint(e);
+      canvas.setPointerCapture(e.pointerId);
+      canvas.classList.add('steering');
+      fingerHint.hidden = true;
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (finger && e.pointerId === finger.id) setFingerPoint(e);
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(event => canvas.addEventListener(event, endFingerSteering));
+
     const keys = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
     window.addEventListener('keydown', (e) => {
       if (!keys[e.code] || e.metaKey || e.ctrlKey || e.altKey) return;
       e.preventDefault();
       AudioEngine.init();
+      endFingerSteering();
+      fingerHint.hidden = true;
       state.keys[keys[e.code]] = true;
     });
     window.addEventListener('keyup', (e) => {
       if (keys[e.code]) state.keys[keys[e.code]] = false;
     });
     function clearControls() {
+      endFingerSteering();
       Object.keys(state.keys).forEach(key => state.keys[key] = false);
       document.querySelectorAll('.touch-btn.active').forEach(el => el.classList.remove('active'));
     }
     window.addEventListener('blur', clearControls);
+    screen.orientation?.addEventListener('change', clearControls);
     document.addEventListener('visibilitychange', () => { if (document.hidden) clearControls(); });
 
     // Touch / pointer hold buttons
     function bindHold(elId, keyName) {
       const el = document.getElementById(elId);
-      const down = (e) => { e.preventDefault(); el.setPointerCapture(e.pointerId); AudioEngine.init(); state.keys[keyName] = true; el.classList.add('active'); };
+      const down = (e) => { e.preventDefault(); endFingerSteering(); fingerHint.hidden = true; el.setPointerCapture(e.pointerId); AudioEngine.init(); state.keys[keyName] = true; el.classList.add('active'); };
       const up = (e) => { e.preventDefault(); state.keys[keyName] = false; el.classList.remove('active'); };
       el.addEventListener('pointerdown', down);
       el.addEventListener('pointerup', up);
