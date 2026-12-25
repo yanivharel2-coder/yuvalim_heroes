@@ -1265,6 +1265,24 @@
       }
     }
 
+    function opponentDifficulty(level) {
+      const progress = (level - 1) / (LEVEL_TITLES.length - 1);
+      return {
+        topSpeed: 148 + 182 * progress,
+        acceleration: 1.55 + 0.95 * progress,
+        hesitation: 0.32 * (1 - progress) ** 1.5
+      };
+    }
+
+    function opponentHesitation(progress, lap) {
+      // In early levels the rival occasionally brakes too much, giving the player a chance to catch up.
+      // Stagger the mistakes between laps, keeping them predictable on a retry.
+      const centers = lap === 1 ? [0.18, 0.46, 0.77] : [0.11, 0.37, 0.68];
+      const distance = Math.min(...centers.map(center => Math.abs(center - progress)));
+      if (distance >= 0.058) return 0;
+      return (1 + Math.cos(distance * Math.PI / 0.058)) / 2;
+    }
+
     function updateAi(dt) {
       if (state.mode !== 'vs' || state.ai.finished) return;
       const pts = state.track.points;
@@ -1306,8 +1324,10 @@
       const steering = recovering ? 1.7 : 6.2;
       ai.angle += Math.max(-steering * dt, Math.min(steering * dt, diff)) + ai.spin * dt;
       const turnSpeed = Math.max(0.44, 1 - Math.abs(diff) * 0.76);
-      const aiMaxSpeed = (285 + state.level * 2.2) * Math.min(turnSpeed, recovering ? 0.62 : 1);
-      ai.speed += (aiMaxSpeed - ai.speed) * Math.min(1, dt * 2.5);
+      const difficulty = track.opponentDifficulty || (track.opponentDifficulty = opponentDifficulty(track.level));
+      const hesitation = difficulty.hesitation * opponentHesitation(nearest / n, ai.lap);
+      const targetSpeed = difficulty.topSpeed * (1 - hesitation) * Math.min(turnSpeed, recovering ? 0.62 : 1);
+      ai.speed += (targetSpeed - ai.speed) * Math.min(1, dt * difficulty.acceleration);
       ai.x += (Math.cos(ai.angle) * ai.speed + ai.slideX) * dt;
       ai.y += (Math.sin(ai.angle) * ai.speed + ai.slideY) * dt;
       const fade = Math.exp(-5.5 * dt);
