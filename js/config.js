@@ -40,7 +40,9 @@ window.CONFIG = {
     { id: "ari",   name: "ארי",   src: "family/ari.mp4",   icon: "🦁" },
     { id: "ilan",  name: "אילן",  src: "family/ilan.mp4",  icon: "🚀" },
     { id: "itay",  name: "איתי",  src: "family/itay.mp4",  icon: "🥁" },
-    { id: "atai",  name: "עתי",   src: "family/atai.mp4",  icon: "🦸" }
+    { id: "atai",  name: "עתי",   src: "family/atai.mp4",  icon: "🦸" },
+    { id: "mia",   name: "מיה",   src: "family/mia.mp4",   icon: "🦌" },
+    { id: "orly",  name: "אורלי", src: "family/orly.mp4",  icon: "🥪" }
   ],
 
   mainStoryArt: {
@@ -101,7 +103,9 @@ familyHeroes: [
   { id: "ilan",  name: "אילן",  icon: "🔥", title: "גיבור על", type: "video", src: "family/ilan.mp4" },
   { id: "shai",  name: "שי",    icon: "🚀", title: "גיבור על", type: "video", src: "family/shai.mp4" },
   { id: "tia",   name: "טיה",   icon: "💫", title: "גיבורת על", type: "video", src: "family/tia.mp4" },
-  { id: "atai",  name: "עתי",   icon: "🦸", title: "גיבור על", type: "video", src: "family/atai.mp4" }
+  { id: "atai",  name: "עתי",   icon: "🦸", title: "גיבור על", type: "video", src: "family/atai.mp4" },
+  { id: "mia",   name: "מיה",   icon: "🦌", title: "גיבורת על", type: "video", src: "family/mia.mp4" },
+  { id: "orly",  name: "אורלי", icon: "🥪", title: "גיבורת על", type: "video", src: "family/orly.mp4" }
 ],
 
   heroes: [

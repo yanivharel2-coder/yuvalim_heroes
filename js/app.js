@@ -123,13 +123,14 @@
     G.muted = !G.muted;
     var a = G.store.load(); a.muted = G.muted; G.store.save(a);
     try { if (G.muted) speechSynthesis.cancel(); } catch (e) {}
+    Maze.setMuted(G.muted);
     paintMute();
   };
   paintMute();
 
   /* אם מסובבים את הטאבלט באמצע משחק, בונים את הלוח מחדש */
   var w = window.innerWidth, t;
-  var REBUILD = ["memory", "puzzle", "mix", "trace", "maze", "simon", "shapes"];
+  var REBUILD = ["memory", "puzzle", "mix", "trace", "simon", "shapes"];
   window.addEventListener("resize", function () {
     clearTimeout(t);
     t = setTimeout(function () {
