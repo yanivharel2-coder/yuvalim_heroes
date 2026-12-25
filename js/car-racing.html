@@ -12,6 +12,8 @@
     #raceControls { flex: none; direction: ltr; }
     #raceControls > div { gap: clamp(6px, 2vw, 12px); }
     .touch-btn { touch-action: none; }
+    #overlayBanner.bump-notice { align-items: flex-start; justify-content: flex-start; padding: 41px 10px 0; }
+    #overlayBanner.bump-notice #overlayText { font-size: 13px; padding: 4px 8px; border-radius: 12px; }
     #raceCanvas { cursor: grab; }
     #raceCanvas.steering { cursor: grabbing; }
     #fingerHint {
@@ -217,7 +219,7 @@
 
       <!-- Compact Live Timer & Lap Badge -->
       <div class="pointer-events-none absolute top-3 right-3 px-3 py-1 rounded-2xl bg-slate-950/75 border border-slate-700 text-xs sm:text-sm font-bold text-white" dir="ltr">
-        ⏱ <span id="hudTime">00:00.0</span> · LAP <span id="hudLap">1/1</span>
+        ⏱ <span id="hudTime">00:00.0</span> · <span id="hudLap">1/1</span> הקפות
       </div>
 
       <!-- VS Computer Position Badge -->
@@ -275,7 +277,7 @@
         בחירת רכב ומצב · 30 שלבים מתפתלים
       </div>
       <h2 class="text-2xl sm:text-3xl font-black text-white">בחר את הרכב ואת מצב המשחק</h2>
-      <p class="text-sm text-slate-300 mt-1 mb-4">גררו אצבע על המסלול והרכב ייסע לכיוונה, בלי ללחוץ על גז. אפשר גם לנהוג בעזרת החיצים וכפתורי הגז והבלם.</p>
+      <p class="text-sm text-slate-300 mt-1 mb-4">גררו אצבע על המסלול או סעו עם חיצים וגז. נגד המחשב מתחרים בשתי הקפות, ואפשר לדחוף את המכונית הוורודה.</p>
 
       <!-- Mode Switcher inside Modal -->
       <div class="flex items-center justify-center gap-2.5 mb-4">
@@ -658,9 +660,10 @@
       return `${String(mins).padStart(2, '0')}:${rem < 10 ? '0' : ''}${rem.toFixed(1)}`;
     }
 
-    function showBanner(text, cls = 'border-amber-400 text-amber-200', duration = 800) {
+    function showBanner(text, cls = 'border-amber-400 text-amber-200', duration = 800, bumpNotice = false) {
       const banner = document.getElementById('overlayBanner');
       const label = document.getElementById('overlayText');
+      banner.classList.toggle('bump-notice', bumpNotice);
       label.textContent = text;
       label.className = `px-6 py-3 rounded-3xl bg-slate-950/90 border-2 text-2xl sm:text-4xl font-black shadow-2xl ${cls}`;
       banner.classList.remove('opacity-0');
@@ -668,9 +671,14 @@
       showBanner._t = setTimeout(() => banner.classList.add('opacity-0'), duration);
     }
 
+    function raceBestKey(mode, level) {
+      // Keep earlier one-lap computer times out of the two-lap rankings.
+      return `${mode}:${level}${mode === 'vs' && level < 24 ? ':2laps' : ''}`;
+    }
+
     function recordLeaderboardEntry(entry) {
       if (!Array.isArray(saveData.leaderboard)) saveData.leaderboard = [];
-      const key = `${entry.mode}:${entry.level}`;
+      const key = raceBestKey(entry.mode, entry.level);
       if (saveData.bestTimes[key] == null || entry.time < saveData.bestTimes[key]) {
         saveData.bestTimes[key] = entry.time;
       }
@@ -750,9 +758,9 @@
       };
     }
 
-    const lapsForLevel = level => level >= 24 ? 2 : 1;
+    const lapsForLevel = (level, mode) => mode === 'vs' || level >= 24 ? 2 : 1;
 
-    function buildTrack(levelNum) {
+    function buildTrack(levelNum, mode) {
       const idx = levelNum - 1;
       const rng = mulberry32(levelNum * 7919 + 42);
       // Early levels (1-6) are EASY with a wide road and gentle curves
@@ -760,7 +768,7 @@
       const roadWidth = isEasy
         ? Math.max(152, 184 - idx * 5.5)
         : Math.max(82, 148 - (idx - 5) * 2.6);
-      const laps = lapsForLevel(levelNum);
+      const laps = lapsForLevel(levelNum, mode);
       const samples = 240;
 
       const baseRadiusX = 680 + (idx % 5) * 45;
@@ -925,18 +933,18 @@
       const t0 = state.track.tangents[0];
       const startAngle = Math.atan2(t0.ty, t0.tx);
       state.car = {
-        x: p0.x - t0.nx * 14,
-        y: p0.y - t0.ny * 14,
+        x: p0.x - t0.nx * 14 - t0.tx * 49,
+        y: p0.y - t0.ny * 14 - t0.ty * 49,
         angle: startAngle,
         speed: 0,
         drift: 0
       };
       state.ai = {
-        x: p0.x + t0.nx * 23,
-        y: p0.y + t0.ny * 23,
+        x: p0.x + t0.nx * 23 - t0.tx * 49,
+        y: p0.y + t0.ny * 23 - t0.ty * 49,
         angle: startAngle,
         speed: 0,
-        targetIdx: 8,
+        slideX: 0, slideY: 0, spin: 0, stagger: 0,
         lap: 1,
         cp: new Set(),
         finished: false
@@ -945,6 +953,7 @@
       state.lap = 1;
       state.time = 0;
       state.crashLock = 0;
+      state.bumpCooldown = 0;
       state.winner = null;
       state.skids = [];
       updateHud();
@@ -1020,7 +1029,7 @@
       document.getElementById('hudCp').textContent = `${state.checkpointsReached.size}/4`;
       document.getElementById('hudLap').textContent = `${state.lap}/${state.track.laps}`;
       document.getElementById('hudTime').textContent = formatTime(state.time);
-      const bestKey = `${state.mode}:${state.level}`;
+      const bestKey = raceBestKey(state.mode, state.level);
       document.getElementById('hudBest').textContent = formatTime(saveData.bestTimes[bestKey]);
       document.getElementById('hudCrashes').textContent = saveData.crashes || 0;
       document.getElementById('hudModeLabel').textContent = state.mode === 'vs' ? 'נגד המחשב' : 'שלבים';
@@ -1037,6 +1046,63 @@
       }
     }
 
+    function crossesFinish(oldX, oldY, car) {
+      const p = state.track.points[0];
+      const t = state.track.tangents[0];
+      const from = (oldX - p.x) * t.tx + (oldY - p.y) * t.ty;
+      const to = (car.x - p.x) * t.tx + (car.y - p.y) * t.ty;
+      if (from >= 0 || to < 0) return false;
+      const ratio = -from / (to - from);
+      const side = (oldX + (car.x - oldX) * ratio - p.x) * t.nx +
+                   (oldY + (car.y - oldY) * ratio - p.y) * t.ny;
+      return Math.abs(side) <= state.track.roadWidth / 2;
+    }
+
+    function checkCarContact() {
+      if (state.mode !== 'vs' || state.ai.finished) return;
+      const a = state.car, b = state.ai;
+      if (Math.hypot(b.x - a.x, b.y - a.y) > 88) return;
+      const spec = getSelectedCar();
+      const radius = spec.width * 0.48 + 15;
+      const ax = Math.cos(a.angle), ay = Math.sin(a.angle);
+      const bx = Math.cos(b.angle), by = Math.sin(b.angle);
+      let depth = 0, nx = 0, ny = 0, bContact = 0;
+      // Two circles per car: a front or rear bumper can collide without treating the whole road as the car.
+      for (const u of [-spec.length * 0.26, spec.length * 0.26]) {
+        for (const v of [-14, 14]) {
+          const dx = b.x + v * bx - (a.x + u * ax);
+          const dy = b.y + v * by - (a.y + u * ay);
+          const d = Math.hypot(dx, dy);
+          if (radius - d > depth) {
+            depth = radius - d;
+            nx = d > 0.001 ? dx / d : -ay;
+            ny = d > 0.001 ? dy / d : ax;
+            bContact = v;
+          }
+        }
+      }
+      if (!depth) return;
+      a.x -= nx * depth * 0.34;
+      a.y -= ny * depth * 0.34;
+      b.x += nx * depth * 0.66;
+      b.y += ny * depth * 0.66;
+      const closing = (a.speed * ax - b.speed * bx - b.slideX) * nx +
+                      (a.speed * ay - b.speed * by - b.slideY) * ny;
+      if (closing < 24 || state.bumpCooldown > 0) return;
+      const force = Math.min(185, 74 + closing * 0.56);
+      const side = bx * ny - by * nx;
+      b.slideX += nx * force;
+      b.slideY += ny * force;
+      b.spin = (Math.sign(side) || 1) * (bContact < 0 ? -1 : 1) * 5.7;
+      b.stagger = 0.64;
+      b.speed *= 0.64;
+      a.speed *= 0.8;
+      state.bumpCooldown = 0.48;
+      state.shake = Math.max(state.shake, 6);
+      AudioEngine.playCrash();
+      showBanner('פגעת במכונית המחשב!', 'border-fuchsia-400 text-fuchsia-200', 520, true);
+    }
+
     function updateAi(dt) {
       if (state.mode !== 'vs' || state.ai.finished) return;
       const pts = state.track.points;
@@ -1049,17 +1115,34 @@
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
 
-      state.ai.angle += Math.max(-2.8 * dt, Math.min(2.8 * dt, diff));
-      const aiMaxSpeed = 285 + state.level * 2.2;
-      state.ai.speed += (aiMaxSpeed - state.ai.speed) * Math.min(1, dt * 2.5);
-      state.ai.x += Math.cos(state.ai.angle) * state.ai.speed * dt;
-      state.ai.y += Math.sin(state.ai.angle) * state.ai.speed * dt;
+      const ai = state.ai;
+      const oldX = ai.x, oldY = ai.y;
+      const recovering = ai.stagger > 0;
+      const steering = recovering ? 1.5 : 2.8;
+      ai.angle += Math.max(-steering * dt, Math.min(steering * dt, diff)) + ai.spin * dt;
+      const aiMaxSpeed = (285 + state.level * 2.2) * (recovering ? 0.62 : 1);
+      ai.speed += (aiMaxSpeed - ai.speed) * Math.min(1, dt * 2.5);
+      ai.x += (Math.cos(ai.angle) * ai.speed + ai.slideX) * dt;
+      ai.y += (Math.sin(ai.angle) * ai.speed + ai.slideY) * dt;
+      const fade = Math.exp(-5.5 * dt);
+      ai.spin *= fade;
+      ai.slideX *= fade;
+      ai.slideY *= fade;
+      ai.stagger = Math.max(0, ai.stagger - dt);
+      // Keep the rival inside the road on sharp turns and after a shove.
+      const near = nearestTrackIndex(ai.x, ai.y);
+      const limit = state.track.roadWidth / 2 - 10;
+      if (near.dist > limit) {
+        const edge = pts[near.index];
+        ai.x = edge.x + (ai.x - edge.x) * limit / near.dist;
+        ai.y = edge.y + (ai.y - edge.y) * limit / near.dist;
+      }
 
       const cpIdx = state.track.checkpointIndices;
       if (Math.abs(nearest - cpIdx[0]) < 12) state.ai.cp.add(1);
       if (Math.abs(nearest - cpIdx[1]) < 12 && state.ai.cp.has(1)) state.ai.cp.add(2);
       if (Math.abs(nearest - cpIdx[2]) < 12 && state.ai.cp.has(2)) state.ai.cp.add(3);
-      if ((nearest < 10 || nearest > n - 10) && state.ai.cp.has(3)) {
+      if (state.ai.cp.has(3) && crossesFinish(oldX, oldY, ai)) {
         state.ai.cp.clear();
         if (state.ai.lap < state.track.laps) {
           state.ai.lap += 1;
@@ -1097,7 +1180,9 @@
       }
 
       state.time += dt;
+      state.bumpCooldown = Math.max(0, state.bumpCooldown - dt);
       updateAi(dt);
+      if (state.finished) return;
 
       if (state.crashLock > 0) {
         state.crashLock = Math.max(0, state.crashLock - dt);
@@ -1139,8 +1224,10 @@
         state.car.angle += steerInput * carSpec.turnRate * speedFactor * reverseSign * dt;
       }
 
+      const oldX = state.car.x, oldY = state.car.y;
       state.car.x += Math.cos(state.car.angle) * state.car.speed * dt;
       state.car.y += Math.sin(state.car.angle) * state.car.speed * dt;
+      checkCarContact();
 
       // Smooth visual steering lean & exhaust/drift trail
       state.car.drift += (steerInput - state.car.drift) * Math.min(1, dt * 10);
@@ -1186,7 +1273,6 @@
         }
       }
 
-      const n = state.track.points.length;
       const cpIdx = state.track.checkpointIndices;
       if (Math.abs(nearest.index - cpIdx[0]) < 12 && !state.checkpointsReached.has(1)) {
         state.checkpointsReached.add(1);
@@ -1201,8 +1287,7 @@
         AudioEngine.playCheckpoint();
       }
 
-      const nearStart = nearest.index < 10 || nearest.index > n - 10;
-      if (nearStart && state.checkpointsReached.has(3)) {
+      if (state.checkpointsReached.has(3) && crossesFinish(oldX, oldY, state.car)) {
         state.checkpointsReached.add(4);
         if (state.lap < state.track.laps) {
           state.lap += 1;
@@ -1229,6 +1314,7 @@
         recordLeaderboardEntry({
           level: state.level,
           mode: state.mode,
+          laps: state.track.laps,
           carName: carSpec.name,
           time: state.time
         });
@@ -1240,7 +1326,7 @@
         document.getElementById('winTitle').textContent = 'המחשב הגיע ראשון!';
       }
 
-      const bestKey = `${state.mode}:${state.level}`;
+      const bestKey = raceBestKey(state.mode, state.level);
       document.getElementById('winLevelLabel').textContent = `שלב ${state.level} · ${state.track.name} (${state.mode === 'vs' ? 'נגד המחשב' : 'שלבים'})`;
       document.getElementById('winTime').textContent = formatTime(state.time);
       document.getElementById('winBest').textContent = formatTime(saveData.bestTimes[bestKey]);
@@ -1254,6 +1340,29 @@
       canvas.width = Math.max(1, Math.floor(wrap.clientWidth * dpr));
       canvas.height = Math.max(1, Math.floor(wrap.clientHeight * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawFinishLine() {
+      const p = state.track.points[0];
+      const t = state.track.tangents[0];
+      const width = state.track.roadWidth;
+      const cols = Math.max(8, Math.round(width / 10));
+      const size = width / cols;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(Math.atan2(t.ty, t.tx) + Math.PI / 2);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-width / 2 - 3, -size - 3, width + 6, size * 2 + 6);
+      for (let row = 0; row < 2; row++) {
+        for (let col = 0; col < cols; col++) {
+          ctx.fillStyle = (row + col) % 2 ? '#020617' : '#fff';
+          ctx.fillRect(-width / 2 + col * size, (row - 1) * size, size + 0.3, size);
+        }
+      }
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(-width / 2 - 5, -size - 3, 5, size * 2 + 6);
+      ctx.fillRect(width / 2, -size - 3, 5, size * 2 + 6);
+      ctx.restore();
     }
 
     function drawOpponent() {
@@ -1284,14 +1393,16 @@
       const y = vw <= 363 ? 62 : 42;
       const track = state.track;
       ctx.save();
+      ctx.translate(x, y);
+      if (vw <= 363) ctx.scale(0.84, 0.84);
       ctx.fillStyle = 'rgba(2,6,23,0.9)';
       ctx.strokeStyle = '#64748b';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(x, y, 110, 67, 12);
+      ctx.roundRect(0, 0, 110, 67, 12);
       ctx.fill();
       ctx.stroke();
-      ctx.translate(x + 55, y + 25);
+      ctx.translate(55, 25);
       ctx.lineWidth = 3;
       ctx.lineJoin = 'round';
       ctx.strokeStyle = '#64748b';
@@ -1412,6 +1523,7 @@
         }
       }
 
+      drawFinishLine();
       if (state.mode === 'vs') drawOpponent();
 
       // Draw Player Car with enhanced animations & rich details
@@ -1635,7 +1747,7 @@
 
     function loadLevel(lvl, autoStart = false) {
       state.level = Math.max(1, Math.min(30, lvl));
-      state.track = buildTrack(state.level);
+      state.track = buildTrack(state.level, state.mode);
       state.finished = false;
       document.getElementById('hudLevel').textContent = state.level;
       document.getElementById('hudLevelName').textContent = state.track.name;
@@ -1675,7 +1787,8 @@
     function renderRecordsTable() {
       const body = document.getElementById('recordsBody');
       const rows = saveData.leaderboard.filter(r =>
-        state.recordsFilter === 'all' ? true : r.mode === state.recordsFilter
+        (state.recordsFilter === 'all' || r.mode === state.recordsFilter) &&
+        (r.mode !== 'vs' || r.level >= 24 || r.laps === 2)
       );
       if (!rows.length) {
         body.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400 font-bold">אין עדיין שיאים שמורים. סיים שלב כדי להיכנס לטבלה!</td></tr>`;
@@ -1701,6 +1814,7 @@
 
     function setMode(newMode) {
       state.mode = newMode;
+      state.track.laps = lapsForLevel(state.level, newMode);
       saveData.mode = newMode;
       saveGame(saveData);
       const campBtn = document.getElementById('modalModeCampaign');
@@ -1764,13 +1878,13 @@
       const grid = document.getElementById('levelsGrid');
       grid.innerHTML = Array.from({ length: 30 }, (_, i) => {
         const lvl = i + 1;
-        const best = saveData.bestTimes[`${state.mode}:${lvl}`];
+        const best = saveData.bestTimes[raceBestKey(state.mode, lvl)];
         const isCurr = lvl === state.level;
         return `
           <button data-lvl="${lvl}" class="btn-arcade p-2.5 rounded-2xl border text-right ${isCurr ? 'bg-amber-400/20 border-amber-400' : best != null ? 'bg-emerald-500/15 border-emerald-400/50' : 'bg-slate-800/90 border-slate-700'}">
             <div class="flex items-center justify-between">
               <span class="font-black text-white text-sm">שלב ${lvl}</span>
-              <span class="text-[10px] text-slate-300" dir="ltr">${lapsForLevel(lvl) === 2 ? '2 LAPS' : '1 LAP'}</span>
+              <span class="text-[10px] text-slate-300" dir="ltr">${lapsForLevel(lvl, state.mode) === 2 ? '2 הקפות' : 'הקפה אחת'}</span>
             </div>
             <div class="text-[11px] text-amber-300 mt-1" dir="ltr">${best != null ? formatTime(best) : '--:--.-'}</div>
           </button>
