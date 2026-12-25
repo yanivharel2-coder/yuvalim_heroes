@@ -865,7 +865,7 @@
           const x = points[i].x + tangents[i].nx * side;
           const y = points[i].y + tangents[i].ny * side;
           // Also separate them along the loop so hazards cannot form a wall across both lanes.
-          if (obstacles.some(o => Math.abs(o.index - i) < 8 ||
+          if (obstacles.some(o => Math.abs(o.index - i) < (mode === 'vs' ? 11 : 8) ||
               Math.hypot(o.x - x, o.y - y) < o.r + r + 42)) continue;
           obstacles.push({ type, x, y, r, index: i });
           return;
@@ -927,6 +927,7 @@
     const saveData = loadSave();
     const canvas = document.getElementById('raceCanvas');
     const opponentColor = '#f472b6';
+    const opponentSpec = { width: 36, length: 56 };
     const playerMapColor = '#67e8f9';
     const fingerHint = document.getElementById('fingerHint');
     const startSignal = document.getElementById('startSignal');
@@ -980,6 +981,7 @@
         angle: startAngle,
         speed: 0,
         slideX: 0, slideY: 0, spin: 0, stagger: 0,
+        obstacleContacts: new Set(),
         lap: 1,
         cp: new Set(),
         finished: false
@@ -1047,7 +1049,6 @@
         state.car.x = pt.x + t.nx * side * maxOffset;
         state.car.y = pt.y + t.ny * side * maxOffset;
         state.car.speed *= 0.45;
-        showBanner('מגע במעקה! ממשיכים במרוץ', 'border-amber-400 text-amber-200', 550);
         updateHud();
         return;
       }
@@ -1190,13 +1191,107 @@
       showBanner('פגעת במכונית המחשב!', 'border-fuchsia-400 text-fuchsia-200', 520, true);
     }
 
+    // Choose a continuous route around hazards rather than aiming straight down the center.
+    function planOpponentRoute(track) {
+      const { points, tangents, obstacles, roadWidth } = track;
+      if (!obstacles.length) return points;
+      const width = 23, middle = Math.floor(width / 2);
+      const spacing = (roadWidth / 2 - 15) / middle;
+      const lanes = points.map((p, i) => {
+        const t = tangents[i];
+        const near = obstacles.filter(o => Math.hypot(o.x - p.x, o.y - p.y) < roadWidth + 30);
+        return Array.from({ length: width }, (_, j) => {
+          const offset = (j - middle) * spacing;
+          const pose = { x: p.x + t.nx * offset, y: p.y + t.ny * offset, angle: Math.atan2(t.ty, t.tx) };
+          const body = carContactPoints(pose, opponentSpec);
+          let cost = (offset / 20) ** 2 * 0.12;
+          const envelope = Math.max(...body.map(z => roadEdgeDistance(z) + body.radius));
+          if (envelope > roadWidth / 2) cost += (envelope - roadWidth / 2) ** 2 * 2;
+          if (envelope > roadWidth / 2 + 3) cost += 10000;
+          for (const obs of near) {
+            if (obs.type === 'bump') {
+              if (body.some(z => touchesObstacle(obs, z, body.radius + 2))) cost += 0.8;
+            } else {
+              if (body.some(z => touchesObstacle(obs, z, body.radius + 7))) cost += 15;
+              if (body.some(z => touchesObstacle(obs, z, body.radius + 2))) cost += 500;
+              if (body.some(z => touchesObstacle(obs, z, body.radius))) cost += 5000;
+            }
+          }
+          return { x: pose.x, y: pose.y, cost };
+        });
+      });
+      // Start and end on the center line. Penalize abrupt lateral moves between samples.
+      let costs = Array(width).fill(Infinity);
+      costs[middle] = 0;
+      const history = [];
+      for (let i = 1; i < points.length; i++) {
+        const parents = [], next = [];
+        const step = Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+        const maxShift = Math.max(1, Math.floor(step * 0.38 / spacing));
+        for (let j = 0; j < width; j++) {
+          let best = Infinity, parent = j;
+          for (let k = Math.max(0, j - maxShift); k <= Math.min(width - 1, j + maxShift); k++) {
+            const score = costs[k] + ((j - k) * spacing / step) ** 2 * 8;
+            if (score < best) { best = score; parent = k; }
+          }
+          next[j] = best + lanes[i][j].cost;
+          parents[j] = parent;
+        }
+        history[i] = parents;
+        costs = next;
+      }
+      const route = [points[0]];
+      let lane = middle;
+      for (let i = points.length - 1; i > 0; i--) {
+        route[i] = lanes[i][lane];
+        lane = history[i][lane];
+      }
+      return route;
+    }
+
+    function applyOpponentHazards(ai) {
+      const body = carContactPoints(ai, opponentSpec);
+      const previous = ai.obstacleContacts;
+      ai.obstacleContacts = new Set();
+      for (const obs of state.track.obstacles) {
+        if (!body.some(z => touchesObstacle(obs, z, body.radius))) continue;
+        ai.obstacleContacts.add(obs);
+        if (previous.has(obs)) continue;
+        ai.speed *= obs.type === 'bump' ? 0.68 : 0.55;
+        if (obs.type !== 'bump') ai.stagger = Math.max(ai.stagger, 0.32);
+      }
+    }
+
     function updateAi(dt) {
       if (state.mode !== 'vs' || state.ai.finished) return;
       const pts = state.track.points;
       const n = pts.length;
       const nearest = nearestTrackIndex(state.ai.x, state.ai.y).index;
-      const lookAhead = (nearest + 10) % n;
-      const target = pts[lookAhead];
+      const track = state.track;
+      const route = track.opponentRoute || (track.opponentRoute = planOpponentRoute(track));
+      // Project onto the nearby route segment and look ahead a fixed distance.
+      // A fixed sample count would cut corners where the track samples are farther apart.
+      let pick = nearest, fraction = 0, bestDist = Infinity;
+      for (let k = -3; k <= 2; k++) {
+        const i = (nearest + k + n) % n, a = route[i], b = route[(i + 1) % n];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const u = Math.max(0, Math.min(1, ((state.ai.x - a.x) * dx + (state.ai.y - a.y) * dy) / (dx * dx + dy * dy)));
+        const distance = Math.hypot(state.ai.x - a.x - dx * u, state.ai.y - a.y - dy * u);
+        if (distance < bestDist) { bestDist = distance; pick = i; fraction = u; }
+      }
+      let ahead = 20 + state.ai.speed * 0.032;
+      let a = route[pick], b = route[(pick + 1) % n];
+      let length = Math.hypot(b.x - a.x, b.y - a.y);
+      while (ahead > length * (1 - fraction)) {
+        ahead -= length * (1 - fraction);
+        pick = (pick + 1) % n;
+        fraction = 0;
+        a = b;
+        b = route[(pick + 1) % n];
+        length = Math.hypot(b.x - a.x, b.y - a.y);
+      }
+      fraction += ahead / length;
+      const target = { x: a.x + (b.x - a.x) * fraction, y: a.y + (b.y - a.y) * fraction };
       const desiredAngle = Math.atan2(target.y - state.ai.y, target.x - state.ai.x);
       let diff = desiredAngle - state.ai.angle;
       while (diff > Math.PI) diff -= Math.PI * 2;
@@ -1205,9 +1300,10 @@
       const ai = state.ai;
       const oldX = ai.x, oldY = ai.y;
       const recovering = ai.stagger > 0;
-      const steering = recovering ? 1.5 : 2.8;
+      const steering = recovering ? 1.7 : 6.2;
       ai.angle += Math.max(-steering * dt, Math.min(steering * dt, diff)) + ai.spin * dt;
-      const aiMaxSpeed = (285 + state.level * 2.2) * (recovering ? 0.62 : 1);
+      const turnSpeed = Math.max(0.44, 1 - Math.abs(diff) * 0.76);
+      const aiMaxSpeed = (285 + state.level * 2.2) * Math.min(turnSpeed, recovering ? 0.62 : 1);
       ai.speed += (aiMaxSpeed - ai.speed) * Math.min(1, dt * 2.5);
       ai.x += (Math.cos(ai.angle) * ai.speed + ai.slideX) * dt;
       ai.y += (Math.sin(ai.angle) * ai.speed + ai.slideY) * dt;
@@ -1224,6 +1320,8 @@
         ai.x = edge.x + (ai.x - edge.x) * limit / near.dist;
         ai.y = edge.y + (ai.y - edge.y) * limit / near.dist;
       }
+
+      applyOpponentHazards(ai);
 
       const cpIdx = state.track.checkpointIndices;
       if (Math.abs(nearest - cpIdx[0]) < 12) state.ai.cp.add(1);
