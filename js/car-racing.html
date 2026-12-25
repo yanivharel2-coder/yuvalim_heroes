@@ -1533,21 +1533,6 @@
       lastTime = now;
       update(dt);
       draw();
-      if (finger) {
-        ctx.save();
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([5, 5]);
-        ctx.beginPath();
-        ctx.moveTo(canvas.clientWidth / 2, canvas.clientHeight / 2);
-        ctx.lineTo(finger.x, finger.y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.beginPath();
-        ctx.arc(finger.x, finger.y, 11, 0, 2 * Math.PI);
-        ctx.stroke();
-        ctx.restore();
-      }
       requestAnimationFrame(loop);
     }
 
